@@ -10,25 +10,16 @@ html,body{width:100%;height:100%;overflow:hidden;background:#070402;font-family:
 #rot{position:fixed;width:100vw;height:100vh;top:0;left:0;overflow:hidden;background:#070402}
 body.fl #rot{width:100vh;height:100vw;top:50%;left:50%;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center}
 #game{display:block;width:100%;height:100%}
-#haze{position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(circle at 50% 34%,rgba(255,190,90,.24) 0%,rgba(255,140,40,.08) 32%,transparent 62%);mix-blend-mode:screen}
-#vig{position:absolute;inset:0;z-index:9;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 58%,rgba(8,4,0,.55) 100%)}
+#haze{position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(circle at 50% 34%,rgba(255,195,95,.26) 0%,rgba(255,140,40,.08) 32%,transparent 62%);mix-blend-mode:screen}
+#vig{position:absolute;inset:0;z-index:9;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 56%,rgba(8,4,0,.58) 100%)}
 
-/* START OVERLAY */
 #ov{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:16px;cursor:pointer;background:radial-gradient(circle at 50% 68%,#6b3208 0%,#1c0d03 56%,#000 100%)}
 .brand{font-size:clamp(2rem,7vw,4rem);font-weight:900;letter-spacing:7px;background:linear-gradient(180deg,#fff 0%,#ffd27a 52%,#ff8a00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(255,165,40,.9))}
 .sub{font-size:clamp(.68rem,1.9vw,.9rem);letter-spacing:6px;color:#ffd48a;font-weight:700;text-shadow:0 0 12px rgba(255,170,50,.75)}
-#btn{margin-top:10px;padding:14px 52px;font-size:1.05rem;font-weight:800;letter-spacing:4px;background:linear-gradient(90deg,#ff8a00,#ffd45c);border:none;color:#1a0c00;cursor:pointer;border-radius:8px;box-shadow:0 0 36px rgba(255,170,50,.85);transition:transform .12s,box-shadow .12s}
+#btn{margin-top:10px;padding:14px 52px;font-size:1.05rem;font-weight:800;letter-spacing:4px;background:linear-gradient(90deg,#ff8a00,#ffd45c);border:none;color:#1a0c00;cursor:pointer;border-radius:8px;box-shadow:0 0 36px rgba(255,170,50,.85)}
 #btn:active{transform:scale(.95)}
 #loadTxt{font-size:11px;color:#ffe6b0;opacity:.85;min-height:16px}
 
-/* TASKS */
-#tasks{position:absolute;top:10px;left:10px;z-index:25;background:rgba(22,16,10,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,220,160,.25);border-radius:12px;padding:9px 12px;color:#f6ecda;font-size:11px;min-width:178px;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none}
-#tasks h4{font-size:10.5px;font-weight:800;color:#ffdc90;margin-bottom:6px;display:flex;justify-content:space-between;letter-spacing:.4px}
-.t-item{display:flex;align-items:center;gap:7px;margin-top:5px;font-size:10.5px;opacity:.94}
-.t-item.done{color:#7dff9c;text-decoration:line-through;opacity:.65}
-.t-ico{width:16px;height:16px;border-radius:5px;background:rgba(255,190,80,.24);border:1px solid rgba(255,190,80,.65);display:inline-flex;align-items:center;justify-content:center;font-size:9px;flex:none}
-
-/* TOP STATS */
 #hudTop{position:absolute;top:10px;right:118px;z-index:20;color:#fff;font-size:11px;text-shadow:0 0 8px #000;pointer-events:none;text-align:right}
 .money{color:#7dff9c;font-weight:800;font-size:15px}
 .stars{color:#ffdd33;font-size:13px;letter-spacing:2px}
@@ -38,29 +29,20 @@ body.fl #rot{width:100vh;height:100vw;top:50%;left:50%;transform:translate(-50%,
 #arF{background:linear-gradient(90deg,#33aaff,#66eeff);width:100%}
 #wep{margin-top:2px;color:#ffe29a;font-weight:700;font-size:10px}
 
-/* MINIMAP */
 #mmW{position:absolute;top:10px;right:10px;z-index:26;width:96px;height:96px;cursor:pointer;border:2px solid rgba(255,205,125,.85);border-radius:50%;background:rgba(22,15,8,.8);box-shadow:0 0 20px rgba(255,170,50,.55);overflow:hidden}
 #mm{width:100%;height:100%;display:block}
 #mmT{position:absolute;bottom:1px;left:50%;transform:translateX(-50%);font-size:7px;color:#fff;background:rgba(0,0,0,.72);padding:1px 5px;border-radius:4px}
 
-/* WAYPOINT */
-#wp{position:absolute;z-index:24;transform:translate(-50%,-50%);padding:4px 10px;border-radius:9px;background:rgba(22,20,18,.86);border:1px solid rgba(255,220,160,.52);color:#fff;font-size:10px;font-weight:700;white-space:nowrap;pointer-events:none;display:none;box-shadow:0 4px 14px rgba(0,0,0,.55)}
-#wp b{color:#ffcf70}
-
-/* PROMPT */
 #prompt{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:35;color:#ffe29a;font-size:12px;font-weight:700;padding:6px 14px;border:1px solid rgba(255,210,120,.68);border-radius:9px;background:rgba(18,13,8,.82);display:none;text-align:center;max-width:48vw;box-shadow:0 4px 16px rgba(0,0,0,.5)}
 
-/* SHOP */
 #shop{position:absolute;bottom:78px;left:50%;transform:translateX(-50%);z-index:40;display:none;gap:5px;background:rgba(20,14,9,.94);border:1px solid #ffaa22;border-radius:10px;padding:6px 8px;flex-wrap:wrap;justify-content:center;max-width:78vw;box-shadow:0 0 24px rgba(255,170,34,.35)}
 #shop.open{display:flex}
 .sb{background:#2b1d10;color:#ffdd88;border:1px solid #ffaa22;border-radius:6px;padding:5px 9px;font-size:9.5px;font-weight:700;cursor:pointer}
 .sb:active{background:#ffaa22;color:#000}
 
-/* JOYSTICK */
 #joy{position:absolute;z-index:32;width:88px;height:88px;border-radius:50%;background:rgba(255,255,255,.13);border:1.5px solid rgba(255,255,255,.35);display:none;pointer-events:none;box-shadow:0 0 18px rgba(0,0,0,.35)}
 #joyKnob{position:absolute;width:38px;height:38px;border-radius:50%;left:25px;top:25px;background:rgba(255,255,255,.72);box-shadow:0 2px 12px rgba(0,0,0,.45)}
 
-/* TOUCH BUTTONS */
 #touchControls{position:absolute;inset:0;z-index:31;pointer-events:none;display:none}
 .act{position:absolute;bottom:18px;right:14px;display:grid;grid-template-columns:repeat(2,58px);gap:6px;pointer-events:auto}
 .act button{height:44px;background:rgba(20,18,16,.66);color:#fff;border:1.3px solid rgba(255,200,120,.6);border-radius:10px;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:pointer}
@@ -68,7 +50,6 @@ body.fl #rot{width:100vh;height:100vw;top:50%;left:50%;transform:translate(-50%,
 .act .shoot{border-color:#ff5533;background:rgba(95,20,10,.76)}
 .act .wide{grid-column:span 2}
 
-/* MAP */
 #fmO{position:absolute;inset:0;z-index:70;background:rgba(6,4,2,.94);display:none;align-items:center;justify-content:center;padding:10px}
 #fmO.open{display:flex}
 #fmB{width:min(88vw,540px);height:min(84vh,400px);background:#100d09;border:2px solid #ffaa22;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px}
@@ -76,7 +57,6 @@ body.fl #rot{width:100vh;height:100vw;top:50%;left:50%;transform:translate(-50%,
 #fmC{background:#ffaa22;color:#000;border:none;border-radius:4px;padding:4px 10px;font-weight:800;cursor:pointer;font-size:11px}
 #fmCv{flex:1;width:100%;background:#070a14;border:1px solid rgba(255,255,255,.15);border-radius:6px}
 
-#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:55;transition:opacity .22s}
 #dmg{position:absolute;inset:0;z-index:15;pointer-events:none;background:radial-gradient(circle,transparent 55%,rgba(255,0,0,.55) 100%);opacity:0;transition:opacity .25s}
 #dead{position:absolute;inset:0;z-index:80;background:rgba(25,4,0,.86);display:none;flex-direction:column;align-items:center;justify-content:center;color:#ff4433;font-size:2rem;font-weight:900;letter-spacing:8px;text-shadow:0 0 25px #ff2200}
 #dead small{color:#fff;font-size:.85rem;letter-spacing:2px;margin-top:10px}
@@ -87,9 +67,7 @@ body.fl #rot{width:100vh;height:100vw;top:50%;left:50%;transform:translate(-50%,
 <script>
 (function(){
   function fix(){ document.body.classList.toggle('fl', window.innerHeight > window.innerWidth); }
-  fix();
-  addEventListener('resize', fix);
-  addEventListener('orientationchange', function(){ setTimeout(fix, 100); });
+  fix(); addEventListener('resize', fix); addEventListener('orientationchange', function(){ setTimeout(fix, 100); });
 })();
 </script>
 <div id="rot">
@@ -97,33 +75,24 @@ body.fl #rot{width:100vh;height:100vw;top:50%;left:50%;transform:translate(-50%,
 <div id="haze"></div>
 <div id="vig"></div>
 <div id="dmg"></div>
-<div id="flash"></div>
 <div id="mmW"><canvas id="mm" width="200" height="200"></canvas><div id="mmT">КАРТА</div></div>
 
 <div id="ov">
   <div class="brand">GranformOne</div>
   <div class="sub">GOLDEN CITY 3D</div>
   <button id="btn">ИГРАТЬ</button>
-  <div id="loadTxt">Нажми кнопку для запуска</div>
-</div>
-
-<div id="tasks" class="hidden">
-  <h4><span>Задания</span><span id="taskCount">0/2</span></h4>
-  <div class="t-item" id="t1"><span class="t-ico">☕</span><span id="t1txt">Найти «Кава» • 0 м</span></div>
-  <div class="t-item" id="t2"><span class="t-ico">📷</span><span id="t2txt">Снять трамвай</span></div>
+  <div id="loadTxt">Нажми ИГРАТЬ</div>
 </div>
 
 <div id="hudTop" class="hidden">
-  <div class="money">$<span id="mv">0</span></div>
+  <div class="money">$<span id="mv">500</span></div>
   <div class="stars" id="sv">☆☆☆☆☆</div>
   <div class="bar"><div id="hpF"></div></div>
   <div class="bar"><div id="arF"></div></div>
   <div id="wep">ПИСТОЛЕТ 30/90</div>
 </div>
 
-<div id="wp"></div>
 <div id="prompt"></div>
-
 <div id="shop">
   <button class="sb" data-b="pistol">ПИСТОЛЕТ $200</button>
   <button class="sb" data-b="smg">ПП $400</button>
@@ -134,7 +103,6 @@ body.fl #rot{width:100vh;height:100vw;top:50%;left:50%;transform:translate(-50%,
 </div>
 
 <div id="joy"><div id="joyKnob"></div></div>
-
 <div id="touchControls">
   <div class="act">
     <button data-k="KeyF" class="shoot wide">ОГОНЬ</button>
@@ -151,35 +119,28 @@ body.fl #rot{width:100vh;height:100vw;top:50%;left:50%;transform:translate(-50%,
     <canvas id="fmCv" width="640" height="640"></canvas>
   </div>
 </div>
-
 <div id="dead">WASTED<small>−30% денег</small></div>
 </div>
 
 <script>
-// Немедленный обработчик кнопки, чтобы запуск срабатывал в любом случае
-window.addEventListener('DOMContentLoaded', function(){
-  var btn = document.getElementById('btn');
-  var ov = document.getElementById('ov');
-  var loadTxt = document.getElementById('loadTxt');
-  function launch(){
-    if (ov.classList.contains('hidden')) return;
+addEventListener('DOMContentLoaded', function(){
+  var btn=document.getElementById('btn'), ov=document.getElementById('ov'), lt=document.getElementById('loadTxt');
+  function go(){
+    if(ov.classList.contains('hidden')) return;
     ov.classList.add('hidden');
     document.getElementById('hudTop').classList.remove('hidden');
-    document.getElementById('tasks').classList.remove('hidden');
-    document.getElementById('touchControls').style.display = 'block';
-    try { document.documentElement.requestFullscreen?.().catch(function(){}); } catch(e){}
-    try { screen.orientation?.lock?.('landscape').catch(function(){}); } catch(e){}
-    document.body.classList.toggle('fl', window.innerHeight > window.innerWidth);
-    if (window.__startGranform) {
-      window.__startGranform();
-    } else {
-      window.__pendingStart = true;
-      if (loadTxt) loadTxt.textContent = 'Загрузка 3D-города...';
-    }
+    document.getElementById('touchControls').style.display='block';
+    try{ document.documentElement.requestFullscreen?.().catch(function(){}); }catch(e){}
+    try{ screen.orientation?.lock?.('landscape').catch(function(){}); }catch(e){}
+    document.body.classList.toggle('fl', innerHeight>innerWidth);
+    if(window.__startGame) window.__startGame(); else { window.__pending=true; if(lt) lt.textContent='Загрузка 3D...'; }
   }
-  btn.addEventListener('click', function(e){ e.stopPropagation(); launch(); });
-  ov.addEventListener('click', function(e){ if (e.target === btn) return; launch(); });
+  btn.addEventListener('click',function(e){ e.stopPropagation(); go(); });
+  ov.addEventListener('click',function(e){ if(e.target!==btn) go(); });
 });
+</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
 </script>
 <script type="module" src="./game.js"></script>
 </body>
