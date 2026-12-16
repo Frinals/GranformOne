@@ -1,0 +1,201 @@
+/* ============================================================
+   style.css — VICE GRID
+   Layout, HUD styling, overlays, touch controls and the
+   portrait "rotate your phone" screen.
+============================================================ */
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+html, body {
+  width:100%; height:100%; overflow:hidden;
+  background:#0b0d10;
+  font-family:"Segoe UI", Arial, sans-serif;
+  color:#e8e8e8;
+  user-select:none; -webkit-user-select:none;
+  touch-action:none;
+}
+
+/* ---------- canvas ---------- */
+#game {
+  position:fixed; inset:0;
+  width:100%; height:100%;
+  display:block;
+  background:#0b0d10;
+  image-rendering:auto;
+}
+
+/* ---------- HUD ---------- */
+#hud { position:fixed; inset:0; pointer-events:none; z-index:5; }
+.hidden { display:none !important; }
+
+#topLeft {
+  position:absolute; top:10px; left:14px;
+  text-shadow:0 2px 4px rgba(0,0,0,.8);
+}
+#money { font-size:26px; font-weight:700; color:#7fe08a; letter-spacing:1px; }
+#clock { font-size:15px; color:#cfd3da; margin-top:2px; }
+#weaponBox {
+  margin-top:8px; display:inline-block;
+  background:rgba(10,12,16,.65); border:1px solid rgba(255,255,255,.15);
+  border-radius:6px; padding:4px 10px; font-size:14px;
+}
+#weaponBox #ammo { color:#e8c96a; margin-left:10px; font-weight:700; }
+
+#topRight { position:absolute; top:10px; right:14px; text-align:right; }
+#minimap {
+  border-radius:8px;
+  border:2px solid rgba(255,255,255,.25);
+  background:#0e1a12;
+  box-shadow:0 4px 14px rgba(0,0,0,.6);
+}
+#stars { font-size:22px; letter-spacing:3px; margin-top:4px; text-shadow:0 2px 4px rgba(0,0,0,.9); }
+#stars .on  { color:#f5d442; }
+#stars .off { color:rgba(255,255,255,.18); }
+
+#bars { position:absolute; left:14px; bottom:16px; width:190px; }
+.bar {
+  height:12px; margin-top:6px;
+  background:rgba(0,0,0,.55);
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:6px; overflow:hidden;
+}
+.bar .fill { height:100%; width:100%; border-radius:5px; transition:width .15s; }
+#healthFill  { background:linear-gradient(#67d877,#2f9e46); }
+.armor #armorFill { background:linear-gradient(#7fb3e8,#3a72b0); }
+.stamina #staminaFill { background:linear-gradient(#f0d070,#b8922f); }
+.armor, .stamina { height:8px; }
+
+#msg {
+  position:absolute; top:22%; left:50%; transform:translateX(-50%);
+  background:rgba(8,10,14,.78); border:1px solid rgba(255,255,255,.2);
+  padding:8px 18px; border-radius:8px; font-size:16px;
+  text-align:center; max-width:70vw;
+  opacity:0; transition:opacity .25s;
+}
+#msg.show { opacity:1; }
+
+#objective {
+  position:absolute; top:10px; left:50%; transform:translateX(-50%);
+  font-size:14px; color:#f0d878; text-shadow:0 2px 4px rgba(0,0,0,.9);
+  text-align:center; max-width:46vw;
+}
+
+/* ---------- dialogue ---------- */
+#dialogue {
+  position:absolute; bottom:24px; left:50%; transform:translateX(-50%);
+  width:min(640px, 86vw);
+  background:rgba(8,10,16,.9);
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:10px; padding:14px 18px;
+  pointer-events:auto;
+}
+#dlgName { color:#f0c050; font-weight:700; margin-bottom:6px; font-size:15px; }
+#dlgText  { font-size:16px; line-height:1.45; }
+#dlgHint  { margin-top:8px; font-size:12px; color:rgba(255,255,255,.5); }
+
+/* ---------- interior menu ---------- */
+#interior {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:min(420px, 88vw);
+  background:rgba(10,12,18,.94);
+  border:2px solid rgba(255,255,255,.3);
+  border-radius:14px; padding:18px;
+  pointer-events:auto; text-align:center;
+}
+#intTitle { font-size:20px; font-weight:700; margin-bottom:12px; color:#f0c050; }
+#intItems { display:flex; flex-direction:column; gap:8px; }
+.intBtn {
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.25);
+  color:#e8e8e8; font-size:15px; padding:10px;
+  border-radius:8px; cursor:pointer; transition:background .12s;
+}
+.intBtn:hover, .intBtn:active { background:rgba(255,255,255,.22); }
+.intBtn:disabled { opacity:.35; cursor:default; }
+#intExit {
+  margin-top:12px; background:#31435c; border:none; color:#fff;
+  font-size:15px; padding:10px 26px; border-radius:8px; cursor:pointer;
+}
+
+/* ---------- wasted ---------- */
+#wasted {
+  position:absolute; inset:0;
+  background:radial-gradient(ellipse at center, rgba(60,0,0,.55), rgba(0,0,0,.85));
+  display:flex; align-items:center; justify-content:center;
+  font-size:min(15vw, 90px); font-weight:900; letter-spacing:8px;
+  color:#c22; text-shadow:0 4px 20px #000;
+}
+
+/* ---------- start overlay ---------- */
+#startOverlay {
+  position:fixed; inset:0; z-index:20;
+  background:radial-gradient(ellipse at 50% 35%, #1d2f46 0%, #0b0d10 70%);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  cursor:pointer;
+}
+#startOverlay h1 {
+  font-size:min(13vw, 84px); font-weight:900; letter-spacing:10px;
+  color:#f0c050; text-shadow:0 6px 24px rgba(0,0,0,.8);
+}
+#startOverlay .sub { letter-spacing:6px; color:#8fb6d8; margin:6px 0 34px; font-size:14px; }
+#startBtn {
+  font-size:24px; font-weight:700; letter-spacing:3px;
+  background:#c25a2c; padding:16px 46px; border-radius:12px;
+  box-shadow:0 8px 24px rgba(0,0,0,.5);
+  animation:pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+#newGameBtn {
+  margin-top:22px; font-size:14px; color:#888; letter-spacing:2px;
+  border:1px dashed #555; padding:8px 18px; border-radius:8px;
+}
+#startOverlay .help { position:absolute; bottom:20px; font-size:12px; color:rgba(255,255,255,.45); letter-spacing:1px; }
+
+/* ---------- rotate overlay ---------- */
+#rotateOverlay {
+  position:fixed; inset:0; z-index:50;
+  background:#0b0d10;
+  display:none;
+  flex-direction:column; align-items:center; justify-content:center;
+  text-align:center;
+}
+#rotateOverlay .phone { font-size:70px; animation:rot 1.6s ease-in-out infinite; }
+#rotateOverlay h2 { margin-top:18px; letter-spacing:3px; }
+#rotateOverlay p  { color:#888; margin-top:8px; }
+@keyframes rot { 0%,100%{transform:rotate(0)} 50%{transform:rotate(90deg)} }
+
+/* Portrait phones force the rotate screen.
+   pointer:coarse keeps desktop narrow windows playable. */
+@media (orientation:portrait) and (pointer:coarse) {
+  #rotateOverlay { display:flex; }
+}
+
+/* ---------- touch controls ---------- */
+#touchUI { position:absolute; inset:0; pointer-events:none; }
+#joyBase {
+  position:absolute; left:26px; bottom:36px;
+  width:120px; height:120px; border-radius:50%;
+  background:rgba(255,255,255,.07);
+  border:2px solid rgba(255,255,255,.25);
+  pointer-events:auto;
+}
+#joyStick {
+  position:absolute; left:50%; top:50%;
+  width:52px; height:52px; border-radius:50%;
+  background:rgba(255,255,255,.35);
+  transform:translate(-50%,-50%);
+}
+#btnCol {
+  position:absolute; right:22px; bottom:30px;
+  display:flex; flex-direction:column; gap:12px; align-items:flex-end;
+  pointer-events:auto;
+}
+.tbtn {
+  min-width:64px; padding:14px 18px;
+  background:rgba(255,255,255,.1);
+  border:2px solid rgba(255,255,255,.3);
+  border-radius:50px; text-align:center;
+  font-size:15px; font-weight:700;
+}
+.tbtn.fire { background:rgba(200,60,40,.35); min-width:86px; }
+.tbtn:active { background:rgba(255,255,255,.3); }

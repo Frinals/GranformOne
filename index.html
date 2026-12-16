@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<title>VICE GRID — Top-Down Crime City</title>
+<link rel="stylesheet" href="style.css">
+  <meta property="og:image" content="https://bolt.new/static/og_default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+</head>
+<body>
+
+<!-- ==================== GAME CANVAS ==================== -->
+<canvas id="game"></canvas>
+
+<!-- ==================== HUD (DOM overlay) ==================== -->
+<div id="hud" class="hidden">
+
+  <!-- top-left: money, clock, weapon -->
+  <div id="topLeft">
+    <div id="money">$0</div>
+    <div id="clock">09:00</div>
+    <div id="weaponBox"><span id="weaponName">Fists</span><span id="ammo">--</span></div>
+  </div>
+
+  <!-- top-right: minimap + wanted stars -->
+  <div id="topRight">
+    <canvas id="minimap" width="176" height="176"></canvas>
+    <div id="stars"></div>
+  </div>
+
+  <!-- bottom-left: health / armor / stamina -->
+  <div id="bars">
+    <div class="bar"><div id="healthFill" class="fill"></div></div>
+    <div class="bar armor"><div id="armorFill" class="fill"></div></div>
+    <div class="bar stamina"><div id="staminaFill" class="fill"></div></div>
+  </div>
+
+  <!-- center messages / prompts -->
+  <div id="msg"></div>
+  <div id="objective"></div>
+
+  <!-- mission dialogue box -->
+  <div id="dialogue" class="hidden">
+    <div id="dlgName"></div>
+    <div id="dlgText"></div>
+    <div id="dlgHint">TAP or SPACE to continue</div>
+  </div>
+
+  <!-- interior / garage menu -->
+  <div id="interior" class="hidden">
+    <div id="intTitle"></div>
+    <div id="intItems"></div>
+    <button id="intExit">LEAVE</button>
+  </div>
+
+  <!-- wasted / game over -->
+  <div id="wasted" class="hidden">WASTED</div>
+
+  <!-- touch controls (mobile) -->
+  <div id="touchUI" class="hidden">
+    <div id="joyBase"><div id="joyStick"></div></div>
+    <div id="btnCol">
+      <div class="tbtn" id="btnAct">F</div>
+      <div class="tbtn" id="btnEnter">E</div>
+      <div class="tbtn fire" id="btnFire">FIRE</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== START OVERLAY ==================== -->
+<div id="startOverlay">
+  <h1>VICE GRID</h1>
+  <p class="sub">TOP-DOWN CRIME CITY</p>
+  <div id="startBtn">TAP TO START</div>
+  <div id="newGameBtn" class="hidden">hold here: NEW GAME</div>
+  <p class="help">WASD move &middot; SHIFT sprint &middot; E enter car &middot; F interact &middot; MOUSE shoot</p>
+</div>
+
+<!-- ==================== ROTATE OVERLAY (portrait phones) ==================== -->
+<div id="rotateOverlay">
+  <div class="phone"><div class="phone-arrow">&#8635;</div></div>
+  <h2>ROTATE YOUR PHONE</h2>
+  <p>This game plays in landscape mode.</p>
+</div>
+
+<!-- Load order matters: each file builds on the previous ones -->
+<script src="audio.js"></script>
+<script src="map.js"></script>
+<script src="physics.js"></script>
+<script src="entities.js"></script>
+<script src="npc.js"></script>
+<script src="missions.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
