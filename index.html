@@ -6,98 +6,103 @@
 <title>GranformOne</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{width:100%;height:100%;overflow:hidden;background:#04040a;font-family:'Segoe UI',Arial,sans-serif;user-select:none;touch-action:none}
-#rot{position:fixed;width:100vw;height:100vh;top:0;left:0;overflow:hidden;background:#04040a}
+html,body{width:100%;height:100%;overflow:hidden;background:#070502;font-family:'Segoe UI',system-ui,Arial,sans-serif;user-select:none;touch-action:none}
+#rot{position:fixed;width:100vw;height:100vh;top:0;left:0;overflow:hidden;background:#070502}
 body.fl #rot{width:100vh;height:100vw;top:50%;left:50%;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center}
 #game{display:block;width:100%;height:100%}
 
-/* START SCREEN */
-#ov{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:16px;cursor:pointer;
-  background:radial-gradient(circle at 50% 42%,#2b0052 0%,#0b0018 60%,#000 100%)}
-#ov:before{content:'';position:absolute;inset:0;pointer-events:none;
-  background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 4px);
-  mask-image:radial-gradient(circle at 50% 50%,#000 30%,transparent 80%)}
+/* START */
+#ov{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:16px;cursor:pointer;
+  background:radial-gradient(circle at 50% 65%,#5a2a08 0%,#160c04 55%,#000 100%)}
 .brand{font-size:clamp(2rem,7vw,4rem);font-weight:900;letter-spacing:6px;
-  background:linear-gradient(180deg,#fff 0%,#ff66e0 55%,#ff2bd6 100%);
+  background:linear-gradient(180deg,#fff 0%,#ffd27a 55%,#ff8a00 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 22px rgba(255,43,214,.75))}
-.sub{font-size:clamp(.7rem,2vw,.9rem);letter-spacing:6px;color:#55eaff;font-weight:700;text-shadow:0 0 12px rgba(85,234,255,.7)}
-#btn{margin-top:10px;padding:13px 46px;font-size:1rem;font-weight:800;letter-spacing:4px;
-  background:linear-gradient(90deg,#ff2bd6,#7a2bff);border:none;color:#fff;cursor:pointer;border-radius:6px;
-  box-shadow:0 0 30px rgba(255,43,214,.75);transition:transform .12s,box-shadow .12s}
+  filter:drop-shadow(0 0 24px rgba(255,160,40,.8))}
+.sub{font-size:clamp(.7rem,2vw,.9rem);letter-spacing:6px;color:#ffcf80;font-weight:700;text-shadow:0 0 12px rgba(255,170,50,.7)}
+#btn{margin-top:8px;padding:13px 46px;font-size:1rem;font-weight:800;letter-spacing:4px;
+  background:linear-gradient(90deg,#ff8a00,#ffd35c);border:none;color:#1a0d00;cursor:pointer;border-radius:6px;
+  box-shadow:0 0 32px rgba(255,170,50,.75);transition:transform .12s}
 #btn:active{transform:scale(.95)}
-#btn:hover{box-shadow:0 0 44px rgba(255,43,214,1)}
 
-/* HUD */
-#top{position:absolute;top:8px;left:10px;z-index:20;color:#fff;font-size:11.5px;line-height:1.35;text-shadow:0 0 8px #000;pointer-events:none}
-.money{color:#44ff88;font-weight:800;font-size:16px}
-.stars{color:#ffdd33;font-size:16px;letter-spacing:2px;text-shadow:0 0 10px #ffaa00}
-.bar{width:112px;height:7px;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.28);border-radius:4px;overflow:hidden;margin-top:3px}
-.bar div{height:100%;transition:width .12s}
-#hpF{background:linear-gradient(90deg,#ff2244,#ff6688);width:100%}
-#arF{background:linear-gradient(90deg,#2288ff,#44eeff);width:100%}
-#wep{margin-top:2px;color:#ffee88;font-weight:700;font-size:11px;text-shadow:0 0 6px #000}
+/* TASKS PANEL (top-left like screenshot) */
+#tasks{position:absolute;top:10px;left:10px;z-index:25;background:rgba(18,16,14,.62);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,220,160,.22);border-radius:10px;padding:9px 12px;color:#f4ead8;font-size:11px;min-width:170px;
+  box-shadow:0 6px 20px rgba(0,0,0,.45);pointer-events:none}
+#tasks h4{font-size:11px;font-weight:800;letter-spacing:.6px;color:#ffd88a;margin-bottom:6px;display:flex;justify-content:space-between}
+.t-item{display:flex;align-items:center;gap:6px;margin-top:4px;opacity:.92;font-size:10.5px}
+.t-item.done{color:#7dff9c;text-decoration:line-through;opacity:.65}
+.t-ico{width:14px;height:14px;border-radius:4px;background:rgba(255,190,80,.22);border:1px solid rgba(255,190,80,.55);display:inline-flex;align-items:center;justify-content:center;font-size:8px}
 
-#hud{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:20;color:#fff;font-size:10px;
-  line-height:1.3;text-shadow:0 0 8px #000;pointer-events:none;text-align:center;max-width:42vw}
-#prompt{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:35;color:#ffee44;font-size:12px;font-weight:700;
-  padding:5px 12px;border:1px solid #ffee44;border-radius:6px;background:rgba(0,0,0,.72);display:none;pointer-events:none;text-align:center;max-width:45vw;text-shadow:0 0 8px #000}
+/* TOP STATS */
+#top{position:absolute;top:10px;right:118px;z-index:20;color:#fff;font-size:11px;text-shadow:0 0 8px #000;pointer-events:none;text-align:right}
+.money{color:#7dff9c;font-weight:800;font-size:15px}
+.stars{color:#ffdd33;font-size:14px;letter-spacing:2px}
+.bar{width:96px;height:5px;background:rgba(0,0,0,.6);border-radius:4px;overflow:hidden;margin-top:2px}
+.bar div{height:100%}
+#hpF{background:linear-gradient(90deg,#ff3344,#ff7788);width:100%}
+#arF{background:linear-gradient(90deg,#33aaff,#66eeff);width:100%}
+#wep{margin-top:2px;color:#ffe29a;font-weight:700;font-size:10px}
 
 /* MINIMAP */
-#mmW{position:absolute;top:8px;right:8px;z-index:25;width:96px;height:96px;cursor:pointer;border:2px solid rgba(255,43,214,.85);
-  border-radius:50%;background:rgba(5,5,15,.75);box-shadow:0 0 16px rgba(255,43,214,.55);overflow:hidden}
+#mmW{position:absolute;top:10px;right:10px;z-index:25;width:96px;height:96px;cursor:pointer;border:2px solid rgba(255,200,120,.75);
+  border-radius:50%;background:rgba(20,14,8,.75);box-shadow:0 0 18px rgba(255,170,50,.45);overflow:hidden}
 #mm{width:100%;height:100%;display:block}
-#mmT{position:absolute;bottom:1px;left:50%;transform:translateX(-50%);font-size:7.5px;color:#fff;background:rgba(0,0,0,.72);padding:1px 5px;border-radius:4px;white-space:nowrap}
+#mmT{position:absolute;bottom:1px;left:50%;transform:translateX(-50%);font-size:7px;color:#fff;background:rgba(0,0,0,.7);padding:1px 5px;border-radius:4px}
 
-/* FULL MAP */
-#fmO{position:absolute;inset:0;z-index:70;background:rgba(3,4,12,.93);display:none;align-items:center;justify-content:center;padding:10px}
-#fmO.open{display:flex}
-#fmB{width:min(88vw,540px);height:min(84vh,400px);background:#080a16;border:2px solid #ff2bd6;border-radius:10px;
-  box-shadow:0 0 35px rgba(255,43,214,.5);padding:8px;display:flex;flex-direction:column;gap:6px}
-#fmH{display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:11px;font-weight:700;letter-spacing:1px}
-#fmC{background:#ff2bd6;color:#000;border:none;border-radius:4px;padding:4px 10px;font-weight:800;cursor:pointer;font-size:11px}
-#fmCv{flex:1;width:100%;height:100%;background:#050712;border:1px solid rgba(255,255,255,.15);border-radius:6px}
-#fmL{display:flex;flex-wrap:wrap;gap:8px;color:#ccc;font-size:9px}
-.ld{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:3px;vertical-align:middle}
+/* WAYPOINT PILL (floating like "Ульянка • 20 м") */
+#wp{position:absolute;z-index:24;transform:translate(-50%,-50%);padding:4px 9px;border-radius:8px;
+  background:rgba(22,20,18,.82);border:1px solid rgba(255,220,160,.45);color:#fff;font-size:10px;font-weight:700;
+  white-space:nowrap;pointer-events:none;display:none;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+#wp b{color:#ffcf70}
+
+/* PROMPT */
+#prompt{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:35;color:#ffe29a;font-size:12px;font-weight:700;
+  padding:5px 12px;border:1px solid rgba(255,210,120,.65);border-radius:8px;background:rgba(18,14,10,.78);display:none;text-align:center}
 
 /* SHOP */
-#shop{position:absolute;bottom:52px;left:50%;transform:translateX(-50%);z-index:40;display:none;gap:5px;
-  background:rgba(10,8,20,.92);border:1px solid #ffaa22;border-radius:8px;padding:5px 6px;
-  box-shadow:0 0 20px rgba(255,170,34,.4);flex-wrap:wrap;justify-content:center;max-width:78vw}
+#shop{position:absolute;bottom:86px;left:50%;transform:translateX(-50%);z-index:40;display:none;gap:5px;
+  background:rgba(20,14,10,.92);border:1px solid #ffaa22;border-radius:8px;padding:5px 7px;flex-wrap:wrap;justify-content:center;max-width:76vw}
 #shop.open{display:flex}
-.sb{background:#1c1428;color:#ffdd88;border:1px solid #ffaa22;border-radius:5px;padding:4px 7px;font-size:9.5px;font-weight:700;cursor:pointer}
+.sb{background:#2a1c10;color:#ffdd88;border:1px solid #ffaa22;border-radius:5px;padding:4px 8px;font-size:9.5px;font-weight:700;cursor:pointer}
 .sb:active{background:#ffaa22;color:#000}
 
-/* TOUCH */
-#tc{position:absolute;inset:0;z-index:30;pointer-events:none;display:none}
-.pad{position:absolute;bottom:12px;left:10px;display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(3,42px);gap:3px;pointer-events:auto}
-.act{position:absolute;bottom:12px;right:10px;display:grid;grid-template-columns:repeat(2,52px);gap:4px;pointer-events:auto}
-.pad button,.act button{background:rgba(16,16,34,.74);color:#fff;border:1.3px solid rgba(255,43,214,.72);border-radius:8px;
-  font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:pointer}
-.pad button:active,.act button:active{background:rgba(255,43,214,.85);color:#000}
-.pad .up{grid-column:2;grid-row:1}.pad .lf{grid-column:1;grid-row:2}.pad .dn{grid-column:2;grid-row:3}.pad .rt{grid-column:3;grid-row:2}
-.act button{height:42px;font-size:9px}
-.act .shoot{border-color:#ff4433;background:rgba(90,12,12,.78)}
-.act .shoot:active{background:#ff4433}
+/* VIRTUAL JOYSTICK (bottom-left like screenshot) */
+#joy{position:absolute;bottom:24px;left:26px;z-index:32;width:92px;height:92px;border-radius:50%;
+  background:rgba(255,255,255,.10);border:1.5px solid rgba(255,255,255,.28);display:none;pointer-events:none}
+#joyKnob{position:absolute;width:42px;height:42px;border-radius:50%;left:25px;top:25px;
+  background:rgba(255,255,255,.55);box-shadow:0 2px 10px rgba(0,0,0,.4)}
+
+/* TOUCH BUTTONS */
+#tc{position:absolute;inset:0;z-index:31;pointer-events:none;display:none}
+.act{position:absolute;bottom:22px;right:18px;display:grid;grid-template-columns:repeat(2,56px);gap:6px;pointer-events:auto}
+.act button{height:46px;background:rgba(20,18,16,.62);color:#fff;border:1.3px solid rgba(255,200,120,.55);border-radius:10px;
+  font-size:9.5px;font-weight:800;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:pointer}
+.act button:active{background:rgba(255,170,50,.85);color:#000}
+.act .shoot{border-color:#ff5533;background:rgba(90,20,10,.72)}
 .act .wide{grid-column:span 2}
 
+/* MAP MODAL */
+#fmO{position:absolute;inset:0;z-index:70;background:rgba(6,5,4,.94);display:none;align-items:center;justify-content:center;padding:10px}
+#fmO.open{display:flex}
+#fmB{width:min(88vw,540px);height:min(84vh,400px);background:#100e0b;border:2px solid #ffaa22;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px}
+#fmH{display:flex;justify-content:space-between;color:#fff;font-size:11px;font-weight:700}
+#fmC{background:#ffaa22;color:#000;border:none;border-radius:4px;padding:4px 10px;font-weight:800;cursor:pointer;font-size:11px}
+#fmCv{flex:1;width:100%;background:#070a14;border:1px solid rgba(255,255,255,.15);border-radius:6px}
+
 #dmg{position:absolute;inset:0;z-index:15;pointer-events:none;background:radial-gradient(circle,transparent 55%,rgba(255,0,0,.55) 100%);opacity:0;transition:opacity .25s}
-#dead{position:absolute;inset:0;z-index:80;background:rgba(20,0,0,.82);display:none;flex-direction:column;align-items:center;justify-content:center;
-  color:#ff2233;font-size:2rem;font-weight:900;letter-spacing:8px;text-shadow:0 0 25px #ff0033}
-#dead small{color:#fff;font-size:.9rem;letter-spacing:3px;margin-top:12px;font-weight:600}
+#dead{position:absolute;inset:0;z-index:80;background:rgba(25,4,0,.84);display:none;flex-direction:column;align-items:center;justify-content:center;
+  color:#ff4433;font-size:2rem;font-weight:900;letter-spacing:8px;text-shadow:0 0 25px #ff2200}
+#dead small{color:#fff;font-size:.85rem;letter-spacing:2px;margin-top:10px}
 .hidden{display:none!important}
 </style>
 </head>
 <body>
 <script>
 (function(){
-  function fix(){
-    var p=window.innerHeight>window.innerWidth;
-    document.body.classList.toggle('fl',p);
-  }
+  function fix(){ document.body.classList.toggle('fl', window.innerHeight > window.innerWidth); }
   fix();
-  window.addEventListener('resize',fix);
-  window.addEventListener('orientationchange',function(){setTimeout(fix,100)});
+  window.addEventListener('resize', fix);
+  window.addEventListener('orientationchange', function(){ setTimeout(fix, 100); });
 })();
 </script>
 <div id="rot">
@@ -107,8 +112,14 @@ body.fl #rot{width:100vh;height:100vw;top:50%;left:50%;transform:translate(-50%,
 
 <div id="ov">
   <div class="brand">GranformOne</div>
-  <div class="sub">3D OPEN CITY</div>
+  <div class="sub">GOLDEN CITY 3D</div>
   <button id="btn">ИГРАТЬ</button>
+</div>
+
+<div id="tasks" class="hidden">
+  <h4><span>Задания</span><span id="taskCount">0/2</span></h4>
+  <div class="t-item" id="t1"><span class="t-ico">☕</span><span id="t1txt">Найти «Кава» • 0 м</span></div>
+  <div class="t-item" id="t2"><span class="t-ico">🚋</span><span id="t2txt">Снять трамвай</span></div>
 </div>
 
 <div id="top" class="hidden">
@@ -119,8 +130,8 @@ body.fl #rot{width:100vh;height:100vw;top:50%;left:50%;transform:translate(-50%,
   <div id="wep">ПИСТОЛЕТ 30/90</div>
 </div>
 
+<div id="wp"></div>
 <div id="prompt"></div>
-<div id="hud" class="hidden"></div>
 
 <div id="shop">
   <button class="sb" data-b="pistol">ПИСТОЛЕТ $200</button>
@@ -131,15 +142,11 @@ body.fl #rot{width:100vh;height:100vw;top:50%;left:50%;transform:translate(-50%,
   <button class="sb" data-b="armor">БРОНЯ $250</button>
 </div>
 
+<div id="joy"><div id="joyKnob"></div></div>
+
 <div id="tc">
-  <div class="pad">
-    <button data-k="KeyW" class="up">▲</button>
-    <button data-k="KeyA" class="lf">◀</button>
-    <button data-k="KeyS" class="dn">▼</button>
-    <button data-k="KeyD" class="rt">▶</button>
-  </div>
   <div class="act">
-    <button data-k="KeyF" class="shoot wide">ОГОНЬ</button>
+    <button data-k="KeyF" class="shoot wide">СНЯТЬ / ОГОНЬ</button>
     <button data-k="KeyE">E</button>
     <button data-k="Space">РУЧНИК</button>
     <button data-k="ShiftLeft">БЕГ</button>
@@ -151,13 +158,6 @@ body.fl #rot{width:100vh;height:100vw;top:50%;left:50%;transform:translate(-50%,
   <div id="fmB">
     <div id="fmH"><span>КАРТА — GranformOne</span><button id="fmC">ЗАКРЫТЬ ✕</button></div>
     <canvas id="fmCv" width="640" height="640"></canvas>
-    <div id="fmL">
-      <span><i class="ld" style="background:#22ffff"></i>Игрок</span>
-      <span><i class="ld" style="background:#44aaff"></i>Вход</span>
-      <span><i class="ld" style="background:#ffaa22"></i>GUN SHOP</span>
-      <span><i class="ld" style="background:#ffee22"></i>Миссия</span>
-      <span><i class="ld" style="background:#ff3355"></i>Полиция</span>
-    </div>
   </div>
 </div>
 
@@ -165,7 +165,12 @@ body.fl #rot{width:100vh;height:100vw;top:50%;left:50%;transform:translate(-50%,
 </div>
 
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
 </script>
 <script type="module" src="./game.js"></script>
 </body>
