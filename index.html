@@ -6,13 +6,13 @@
 <title>GranformOne</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{width:100%;height:100%;overflow:hidden;background:#070402;font-family:'Segoe UI',system-ui,Arial,sans-serif;user-select:none;touch-action:none}
-#rot{position:fixed;width:100vw;height:100vh;top:0;left:0;overflow:hidden;background:#070402}
+html,body{width:100%;height:100%;overflow:hidden;background:#060402;font-family:'Segoe UI',system-ui,Arial,sans-serif;user-select:none;touch-action:none}
+#rot{position:fixed;width:100vw;height:100vh;top:0;left:0;overflow:hidden;background:#060402}
 body.fl #rot{width:100vh;height:100vw;top:50%;left:50%;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center}
 #game{display:block;width:100%;height:100%}
-#haze{position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(circle at 50% 34%,rgba(255,195,95,.24) 0%,rgba(255,140,40,.08) 32%,transparent 62%);mix-blend-mode:screen}
-#vig{position:absolute;inset:0;z-index:9;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 56%,rgba(8,4,0,.55) 100%)}
-#ov{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:16px;cursor:pointer;background:radial-gradient(circle at 50% 68%,#6b3208 0%,#1c0d03 56%,#000 100%)}
+#haze{position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(circle at 50% 34%,rgba(255,190,90,.22) 0%,rgba(255,130,40,.06) 34%,transparent 62%);mix-blend-mode:screen}
+#vig{position:absolute;inset:0;z-index:9;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 58%,rgba(8,4,0,.5) 100%)}
+#ov{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:16px;cursor:pointer;background:radial-gradient(circle at 50% 66%,#6b3208 0%,#1c0d03 56%,#000 100%)}
 .brand{font-size:clamp(2rem,7vw,4rem);font-weight:900;letter-spacing:7px;background:linear-gradient(180deg,#fff 0%,#ffd27a 52%,#ff8a00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(255,165,40,.9))}
 .sub{font-size:clamp(.68rem,1.9vw,.9rem);letter-spacing:6px;color:#ffd48a;font-weight:700;text-shadow:0 0 12px rgba(255,170,50,.75)}
 #btn{margin-top:10px;padding:14px 52px;font-size:1.05rem;font-weight:800;letter-spacing:4px;background:linear-gradient(90deg,#ff8a00,#ffd45c);border:none;color:#1a0c00;cursor:pointer;border-radius:8px;box-shadow:0 0 36px rgba(255,170,50,.85)}
@@ -55,14 +55,10 @@ body.fl #rot{width:100vh;height:100vw;top:50%;left:50%;transform:translate(-50%,
 </style>
 </head>
 <body>
-<script>
-(function(){function f(){document.body.classList.toggle('fl',innerHeight>innerWidth)}f();addEventListener('resize',f);addEventListener('orientationchange',function(){setTimeout(f,100)})})();
-</script>
+<script>(function(){function f(){document.body.classList.toggle('fl',innerHeight>innerWidth)}f();addEventListener('resize',f);addEventListener('orientationchange',function(){setTimeout(f,100)})})();</script>
 <div id="rot">
 <canvas id="game"></canvas>
-<div id="haze"></div>
-<div id="vig"></div>
-<div id="dmg"></div>
+<div id="haze"></div><div id="vig"></div><div id="dmg"></div>
 <div id="mmW"><canvas id="mm" width="200" height="200"></canvas><div id="mmT">КАРТА</div></div>
 <div id="ov">
   <div class="brand">GranformOne</div>
@@ -96,12 +92,7 @@ body.fl #rot{width:100vh;height:100vw;top:50%;left:50%;transform:translate(-50%,
     <button data-k="KeyH">НИТРО</button>
   </div>
 </div>
-<div id="fmO">
-  <div id="fmB">
-    <div id="fmH"><span>КАРТА — GranformOne</span><button id="fmC">ЗАКРЫТЬ ✕</button></div>
-    <canvas id="fmCv" width="640" height="640"></canvas>
-  </div>
-</div>
+<div id="fmO"><div id="fmB"><div id="fmH"><span>КАРТА — GranformOne</span><button id="fmC">ЗАКРЫТЬ ✕</button></div><canvas id="fmCv" width="640" height="640"></canvas></div></div>
 <div id="dead">WASTED<small>−30% денег</small></div>
 </div>
 <script>
@@ -121,8 +112,12 @@ addEventListener('DOMContentLoaded',function(){
   o.addEventListener('click',function(e){if(e.target!==b)go()});
 });
 </script>
+<script src="./map.js"></script>
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
 </script>
 <script type="module" src="./game.js"></script>
 </body>
