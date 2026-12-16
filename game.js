@@ -617,3 +617,4 @@ window.addEventListener('DOMContentLoaded', () => {
     console.error('❌ Ошибка запуска игры:', err);
   }
 });
+ 
