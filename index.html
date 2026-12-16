@@ -2,97 +2,61 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="mobile-web-app-capable" content="yes">
-<title>VICE GRID — Top-Down Crime City</title>
-<link rel="stylesheet" href="style.css">
-  <meta property="og:image" content="https://bolt.new/static/og_default.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>VICE GRID 3D</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #000;
+    font-family: Arial, Helvetica, sans-serif; user-select: none; }
+  #game { display: block; width: 100%; height: 100%; }
+
+  #startOverlay {
+    position: fixed; inset: 0; z-index: 10;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 22px; cursor: pointer;
+    background: radial-gradient(circle at 50% 40%, #2a004a 0%, #0a0015 60%, #000 100%);
+  }
+  #startOverlay h1 {
+    font-size: clamp(2rem, 7vw, 4rem); letter-spacing: 10px;
+    color: #ff2bd6; text-shadow: 0 0 24px #ff2bd6, 0 0 60px #ff2bd6;
+  }
+  #startOverlay p { color: #fff; letter-spacing: 5px; opacity: 0.7; font-size: 0.9rem; }
+  #newGameBtn {
+    padding: 16px 44px; font-size: 1.1rem; letter-spacing: 5px;
+    background: transparent; border: 2px solid #ff2bd6; color: #ff2bd6;
+    cursor: pointer; transition: all 0.25s; border-radius: 2px;
+  }
+  #newGameBtn:hover { background: #ff2bd6; color: #000; box-shadow: 0 0 40px #ff2bd6; }
+
+  #hud {
+    position: fixed; bottom: 18px; left: 18px; z-index: 5;
+    color: #fff; font-size: 13px; letter-spacing: 1px;
+    text-shadow: 0 0 8px #000, 0 0 3px #000;
+    pointer-events: none;
+  }
+  .hidden { display: none !important; }
+</style>
 </head>
 <body>
 
-<!-- ==================== GAME CANVAS ==================== -->
 <canvas id="game"></canvas>
 
-<!-- ==================== HUD (DOM overlay) ==================== -->
-<div id="hud" class="hidden">
-
-  <!-- top-left: money, clock, weapon -->
-  <div id="topLeft">
-    <div id="money">$0</div>
-    <div id="clock">09:00</div>
-    <div id="weaponBox"><span id="weaponName">Fists</span><span id="ammo">--</span></div>
-  </div>
-
-  <!-- top-right: minimap + wanted stars -->
-  <div id="topRight">
-    <canvas id="minimap" width="176" height="176"></canvas>
-    <div id="stars"></div>
-  </div>
-
-  <!-- bottom-left: health / armor / stamina -->
-  <div id="bars">
-    <div class="bar"><div id="healthFill" class="fill"></div></div>
-    <div class="bar armor"><div id="armorFill" class="fill"></div></div>
-    <div class="bar stamina"><div id="staminaFill" class="fill"></div></div>
-  </div>
-
-  <!-- center messages / prompts -->
-  <div id="msg"></div>
-  <div id="objective"></div>
-
-  <!-- mission dialogue box -->
-  <div id="dialogue" class="hidden">
-    <div id="dlgName"></div>
-    <div id="dlgText"></div>
-    <div id="dlgHint">TAP or SPACE to continue</div>
-  </div>
-
-  <!-- interior / garage menu -->
-  <div id="interior" class="hidden">
-    <div id="intTitle"></div>
-    <div id="intItems"></div>
-    <button id="intExit">LEAVE</button>
-  </div>
-
-  <!-- wasted / game over -->
-  <div id="wasted" class="hidden">WASTED</div>
-
-  <!-- touch controls (mobile) -->
-  <div id="touchUI" class="hidden">
-    <div id="joyBase"><div id="joyStick"></div></div>
-    <div id="btnCol">
-      <div class="tbtn" id="btnAct">F</div>
-      <div class="tbtn" id="btnEnter">E</div>
-      <div class="tbtn fire" id="btnFire">FIRE</div>
-    </div>
-  </div>
-</div>
-
-<!-- ==================== START OVERLAY ==================== -->
 <div id="startOverlay">
   <h1>VICE GRID</h1>
-  <p class="sub">TOP-DOWN CRIME CITY</p>
-  <div id="startBtn">TAP TO START</div>
-  <div id="newGameBtn" class="hidden">hold here: NEW GAME</div>
-  <p class="help">WASD move &middot; SHIFT sprint &middot; E enter car &middot; F interact &middot; MOUSE shoot</p>
+  <p>3D CITY DRIVING</p>
+  <button id="newGameBtn">NEW GAME</button>
 </div>
 
-<!-- ==================== ROTATE OVERLAY (portrait phones) ==================== -->
-<div id="rotateOverlay">
-  <div class="phone"><div class="phone-arrow">&#8635;</div></div>
-  <h2>ROTATE YOUR PHONE</h2>
-  <p>This game plays in landscape mode.</p>
-</div>
+<div id="hud" class="hidden">SPEED: 0 km/h</div>
 
-<!-- Load order matters: each file builds on the previous ones -->
-<script src="audio.js"></script>
-<script src="map.js"></script>
-<script src="physics.js"></script>
-<script src="entities.js"></script>
-<script src="npc.js"></script>
-<script src="missions.js"></script>
-<script src="game.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+<script type="module" src="./game.js"></script>
+
 </body>
 </html>
