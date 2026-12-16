@@ -77,7 +77,6 @@ class SFX {
   }
 }
 
-/* ---------- ПРОЦЕДУРНЫЕ ТЕКСТУРЫ ---------- */
 function cvTex(w, h, fn){
   const c=document.createElement('canvas'); c.width=w; c.height=h;
   fn(c.getContext('2d'), w, h);
@@ -96,16 +95,14 @@ function cobbleTex(){
         const bx=c*(s/cols)-off+2, bw=(s/cols)-4, bh=(s/rows)-4;
         const v=52+Math.floor(Math.random()*34);
         x.fillStyle=`rgb(${v+22},${v+10},${v-4})`;
-        x.beginPath();
-        x.roundRect(bx, y+2, bw, bh, 5);
-        x.fill();
-        x.fillStyle='rgba(255,220,170,.08)';
+        x.fillRect(bx, y+2, bw, bh);
+        x.fillStyle='rgba(255,220,170,.09)';
         x.fillRect(bx+2, y+3, bw-4, 3);
-        x.fillStyle='rgba(0,0,0,.22)';
+        x.fillStyle='rgba(0,0,0,.24)';
         x.fillRect(bx+2, y+bh-2, bw-4, 3);
       }
     }
-    for(let i=0;i<6000;i++){
+    for(let i=0;i<5000;i++){
       const a=Math.random()*0.09;
       x.fillStyle=Math.random()>.5?`rgba(0,0,0,${a})`:`rgba(255,230,190,${a})`;
       x.fillRect(Math.random()*s, Math.random()*s, 2, 2);
@@ -132,27 +129,22 @@ function roadRoughnessTex(){
 function facadeTex(base, trim, winGlow, signText){
   return cvTex(1024,1024,(x,s)=>{
     x.fillStyle=base; x.fillRect(0,0,s,s);
-    // штукатурка / камень
-    for(let i=0;i<18000;i++){
+    for(let i=0;i<16000;i++){
       const a=Math.random()*0.1;
       x.fillStyle=Math.random()>.5?`rgba(0,0,0,${a})`:`rgba(255,240,210,${a})`;
       x.fillRect(Math.random()*s, Math.random()*s, 3, 3);
     }
-    // руст по углам и карниз
     x.fillStyle=trim; x.fillRect(0,0,s,26);
     x.fillStyle='rgba(0,0,0,.28)'; x.fillRect(0,26,s,8);
     x.fillStyle=trim; x.fillRect(0,270,s,18);
     x.fillStyle='rgba(0,0,0,.22)'; x.fillRect(0,288,s,6);
 
-    // верхние 4 этажа окон
     const floors=4, cols=5, top=64, bottom=330, availH=s-top-bottom, rowH=availH/floors, colW=s/cols;
     for(let r=0;r<floors;r++){
       for(let c=0;c<cols;c++){
         const wx=c*colW+colW*0.24, wy=top+r*rowH+rowH*0.18, ww=colW*0.52, wh=rowH*0.64;
-        // наличник
         x.fillStyle=trim; x.fillRect(wx-8,wy-8,ww+16,wh+16);
         x.fillStyle='rgba(0,0,0,.4)'; x.fillRect(wx-8,wy+wh+5,ww+16,6);
-        // стекло
         const lit=Math.random()>0.48;
         if(lit){
           const g=x.createLinearGradient(wx,wy,wx,wy+wh);
@@ -160,13 +152,10 @@ function facadeTex(base, trim, winGlow, signText){
           x.fillStyle=g;
         } else x.fillStyle='#1a2430';
         x.fillRect(wx,wy,ww,wh);
-        // отражение
         x.fillStyle='rgba(255,255,235,.22)'; x.fillRect(wx+2,wy+2,ww*0.34,wh-4);
-        // переплёт
         x.fillStyle='rgba(20,14,8,.72)';
         x.fillRect(wx+ww/2-2,wy,4,wh);
         x.fillRect(wx,wy+wh*0.46-2,ww,4);
-        // горшки / кондиционер
         if(Math.random()>0.68){
           x.fillStyle='#b8b0a0'; x.fillRect(wx+ww*0.58,wy+wh+8,ww*0.32,14);
           x.fillStyle='#5a554c'; x.fillRect(wx+ww*0.6,wy+wh+12,ww*0.28,3);
@@ -174,7 +163,6 @@ function facadeTex(base, trim, winGlow, signText){
       }
     }
 
-    // цоколь и витрины магазинов
     x.fillStyle='#221810'; x.fillRect(0,s-bottom,s,bottom);
     x.fillStyle=trim; x.fillRect(0,s-bottom,s,10);
     const shops=3;
@@ -183,12 +171,10 @@ function facadeTex(base, trim, winGlow, signText){
       const g=x.createLinearGradient(wx,wy,wx,wy+wh);
       g.addColorStop(0,'#ffe09a'); g.addColorStop(0.55,'#ffb84a'); g.addColorStop(1,'#7a4414');
       x.fillStyle=g; x.fillRect(wx,wy,ww,wh);
-      // вывеска над витриной
       x.fillStyle='rgba(20,12,6,.88)'; x.fillRect(wx,wy-28,ww,24);
       x.strokeStyle='rgba(255,215,130,.8)'; x.lineWidth=2; x.strokeRect(wx+2,wy-26,ww-4,20);
       x.fillStyle='#ffe2a0'; x.font='bold 14px Georgia'; x.textAlign='center'; x.textBaseline='middle';
       x.fillText(signText||'SHOP', wx+ww/2, wy-14);
-      // дверь + блик
       x.fillStyle='rgba(15,8,4,.85)'; x.fillRect(wx+ww*0.68,wy+16,ww*0.24,wh-20);
       x.fillStyle='rgba(255,250,225,.28)'; x.fillRect(wx+4,wy+6,ww*0.28,wh-12);
     }
@@ -198,7 +184,7 @@ function facadeTex(base, trim, winGlow, signText){
 function woodTex(){
   const t=cvTex(256,256,(x,s)=>{
     x.fillStyle='#6b4626'; x.fillRect(0,0,s,s);
-    for(let i=0;i<2600;i++){
+    for(let i=0;i<2200;i++){
       const a=Math.random()*0.14;
       x.fillStyle=Math.random()>.5?`rgba(0,0,0,${a})`:`rgba(255,215,160,${a})`;
       x.fillRect(Math.random()*s, Math.random()*s, 14, 2);
@@ -275,28 +261,18 @@ function clockTex(){
   });
 }
 
-/* ---------- ТРАНСПОРТ ---------- */
 function wheel(r=0.37, w=0.26){
   const g=new THREE.Group();
   const tire=new THREE.Mesh(
-    new THREE.CylinderGeometry(r, r, w, 20),
+    new THREE.CylinderGeometry(r, r, w, 18),
     new THREE.MeshStandardMaterial({ color:0x141210, roughness:0.9 })
   );
   tire.rotation.z=Math.PI/2; tire.castShadow=true; g.add(tire);
-
   const rim=new THREE.Mesh(
-    new THREE.CylinderGeometry(r*0.62, r*0.62, w+0.02, 16),
+    new THREE.CylinderGeometry(r*0.62, r*0.62, w+0.02, 14),
     new THREE.MeshStandardMaterial({ color:0xd4c8b0, metalness:0.92, roughness:0.22 })
   );
   rim.rotation.z=Math.PI/2; g.add(rim);
-
-  for(let i=0;i<5;i++){
-    const sp=new THREE.Mesh(
-      new THREE.BoxGeometry(w+0.03, 0.035, r*1.08),
-      new THREE.MeshStandardMaterial({ color:0xd4c8b0, metalness:0.9, roughness:0.25 })
-    );
-    sp.rotation.x=(i/5)*Math.PI; g.add(sp);
-  }
   return g;
 }
 
@@ -307,7 +283,6 @@ function carMesh(color, type='sedan'){
   const paint=new THREE.MeshPhysicalMaterial({ color:bc, metalness:0.68, roughness:isSp?0.16:0.25, clearcoat:0.92, clearcoatRoughness:0.14 });
   const trim=new THREE.MeshStandardMaterial({ color:0x1a1816, metalness:0.5, roughness:0.5 });
   const glass=new THREE.MeshPhysicalMaterial({ color:0x16222c, roughness:0.06, transparent:true, opacity:0.82 });
-  const chrome=new THREE.MeshStandardMaterial({ color:0xe8e0cc, metalness:0.95, roughness:0.15 });
 
   const L=isSp?4.15:4.1, W=1.86, hL=L/2, bY=0.48;
   const sh=new THREE.Shape();
@@ -326,53 +301,28 @@ function carMesh(color, type='sedan'){
 
   const skirt=new THREE.Mesh(new THREE.BoxGeometry(W+0.04,0.15,L-0.15), trim);
   skirt.position.y=0.42; g.add(skirt);
-
   const sideWin=new THREE.Mesh(new THREE.BoxGeometry(W+0.015,0.35,isSp?1.18:1.5), glass);
   sideWin.position.set(0,1.06,-0.18); g.add(sideWin);
-
   const ws=new THREE.Mesh(new THREE.PlaneGeometry(W-0.24,0.62), glass);
   ws.position.set(0,1.04,1.05); ws.rotation.x=-0.58; g.add(ws);
-
   const rg=new THREE.Mesh(new THREE.PlaneGeometry(W-0.26,0.52), glass);
   rg.position.set(0,1.06,-1.32); rg.rotation.x=0.56; g.add(rg);
-
-  const grille=new THREE.Mesh(new THREE.BoxGeometry(0.95,0.18,0.06), trim);
-  grille.position.set(0,0.67,hL+0.02); g.add(grille);
-  for(let i=-1;i<=1;i++){
-    const sl=new THREE.Mesh(new THREE.BoxGeometry(0.85,0.02,0.07), chrome);
-    sl.position.set(0,0.67+i*0.045,hL+0.035); g.add(sl);
-  }
-
-  [-W/2-0.09, W/2+0.09].forEach(mx=>{
-    const m=new THREE.Mesh(new THREE.BoxGeometry(0.13,0.08,0.09), paint);
-    m.position.set(mx,0.97,0.76); g.add(m);
-  });
 
   const hlM=new THREE.MeshStandardMaterial({ color:0xffffff, emissive:0xffe8b0, emissiveIntensity:4.2 });
   [-0.64,0.64].forEach(hx=>{
     const l=new THREE.Mesh(new THREE.BoxGeometry(0.36,0.13,0.04), hlM);
     l.position.set(hx,0.68,hL+0.03); g.add(l);
   });
-
   const tlM=new THREE.MeshStandardMaterial({ color:0xff2211, emissive:0xff1100, emissiveIntensity:3.2 });
   [-0.64,0.64].forEach(tx=>{
     const t=new THREE.Mesh(new THREE.BoxGeometry(0.4,0.13,0.04), tlM);
     t.position.set(tx,0.72,-hL-0.04); g.add(t);
   });
 
-  const pM=new THREE.MeshBasicMaterial({ map:plateTex(isPol?'POLICE':(isTax?'TAXI 24':'GRF '+Math.floor(100+Math.random()*899))) });
-  const pf=new THREE.Mesh(new THREE.PlaneGeometry(0.52,0.15), pM);
-  pf.position.set(0,0.45,hL+0.14); g.add(pf);
-
   const wh=[];
   [[-W/2+0.06,0.37,1.26],[W/2-0.06,0.37,1.26],[-W/2+0.06,0.37,-1.26],[W/2-0.06,0.37,-1.26]].forEach(([x,y,z])=>{
     const w=wheel(0.37,0.25); w.position.set(x,y,z); g.add(w); wh.push(w);
   });
-
-  if(isSp){
-    const wing=new THREE.Mesh(new THREE.BoxGeometry(W-0.15,0.06,0.34), trim);
-    wing.position.set(0,1.16,-hL+0.14); g.add(wing);
-  }
 
   if(isPol){
     const sM=new THREE.MeshStandardMaterial({ color:0x1a3a9a, roughness:0.35 });
@@ -388,10 +338,6 @@ function carMesh(color, type='sedan'){
     blue.position.set(0.36,1.68,-0.15); g.add(blue);
     g.userData.siren={ red, blue };
   }
-  if(isTax){
-    const sg=new THREE.Mesh(new THREE.BoxGeometry(0.55,0.17,0.22), new THREE.MeshStandardMaterial({ color:0xffee44, emissive:0xffaa00, emissiveIntensity:2 }));
-    sg.position.set(0,1.63,-0.15); g.add(sg);
-  }
   g.userData.wheels=wh;
   g.userData.type=type;
   return g;
@@ -404,13 +350,6 @@ function bikeMesh(color){
   const dark=new THREE.MeshStandardMaterial({ color:0x111218, roughness:0.72 });
   const fr=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.28,1.15), dark); fr.position.y=0.68; g.add(fr);
   const tk=new THREE.Mesh(new THREE.SphereGeometry(0.24,12,10), paint); tk.scale.set(0.9,0.72,1.45); tk.position.set(0,0.94,0.14); g.add(tk);
-  const st=new THREE.Mesh(new THREE.BoxGeometry(0.28,0.1,0.56), dark); st.position.set(0,0.92,-0.34); g.add(st);
-  [-0.14,0.14].forEach(fx=>{
-    const fk=new THREE.Mesh(new THREE.CylinderGeometry(0.025,0.025,0.72,8), metal);
-    fk.position.set(fx,0.72,0.62); fk.rotation.x=0.28; g.add(fk);
-  });
-  const hb=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,0.64,8), metal);
-  hb.rotation.z=Math.PI/2; hb.position.set(0,1.14,0.5); g.add(hb);
   const wF=wheel(0.36,0.15); wF.position.set(0,0.36,0.78); g.add(wF);
   const wR=wheel(0.36,0.19); wR.position.set(0,0.36,-0.78); g.add(wR);
   const rd=new THREE.Group();
@@ -446,20 +385,6 @@ function tramMesh(){
     w.position.set(0,2.15,z); g.add(w);
   });
 
-  const hl=new THREE.Mesh(new THREE.BoxGeometry(0.45,0.28,0.08), new THREE.MeshStandardMaterial({ color:0xffffff, emissive:0xfff0c0, emissiveIntensity:4.2 }));
-  hl.position.set(0,1.05,5.3); g.add(hl);
-
-  const pant=new THREE.Group();
-  const a1=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,1.1,6), dark); a1.position.set(0,0.55,0.35); a1.rotation.x=0.55; pant.add(a1);
-  const a2=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,1.1,6), dark); a2.position.set(0,1.1,-0.2); a2.rotation.x=-0.55; pant.add(a2);
-  const bar=new THREE.Mesh(new THREE.BoxGeometry(1.5,0.05,0.12), dark); bar.position.set(0,1.62,0); pant.add(bar);
-  pant.position.y=3.35; g.add(pant);
-
-  [-3.2,3.2].forEach(z=>{
-    const bogie=new THREE.Mesh(new THREE.BoxGeometry(2.1,0.4,2.2), dark);
-    bogie.position.set(0,0.38,z); g.add(bogie);
-  });
-
   const glow=new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex(), color:0xffd08a, transparent:true, opacity:0.9, depthWrite:false, blending:THREE.AdditiveBlending }));
   glow.scale.set(5,5,1); glow.position.set(0,1.4,5.8); g.add(glow);
 
@@ -467,7 +392,6 @@ function tramMesh(){
   return g;
 }
 
-/* ---------- ИГРА ---------- */
 class Game {
   constructor(){
     this.sfx=new SFX();
@@ -491,8 +415,9 @@ class Game {
     this.scene.fog=new THREE.FogExp2(0xffb266, 0.0026);
     this.baseFov=56;
     this.camera=new THREE.PerspectiveCamera(this.baseFov, 16/9, 0.12, 900);
+    this.camera.position.set(0, 4.2, 24);
+    this.camera.lookAt(0, 1.3, 18);
 
-    // Свет золотого часа
     this.scene.add(new THREE.HemisphereLight(0xffdfb4, 0x4a3724, 1.0));
     const sun=new THREE.DirectionalLight(0xffb452, 3.1);
     sun.castShadow=true;
@@ -509,7 +434,6 @@ class Game {
     fill.position.set(40, 60, 80);
     this.scene.add(fill);
 
-    // Состояние
     this.blocks=[];
     this.mapBuildings=[];
     this.specials=[];
@@ -544,6 +468,7 @@ class Game {
     this.joy={ id:null, x:0, y:0, active:false, cx:0, cy:0 };
     this.swipe={ id:null, lx:0, ly:0 };
     this.tram={ mesh:null, z:25, dir:-1, speed:6.2 };
+    this._camSnapped=false;
 
     this.onResize();
     addEventListener('resize', ()=>this.onResize());
@@ -576,6 +501,7 @@ class Game {
     this.sfx.init();
     this.sfx.res();
     this.started=true;
+    this._camSnapped=false;
     this.clock.getDelta();
     document.body.classList.toggle('fl', innerHeight>innerWidth);
     this.onResize();
@@ -610,9 +536,7 @@ class Game {
   buildSky(){
     const sunDir=new THREE.Vector3(0,0.085,-1).normalize();
     const mat=new THREE.ShaderMaterial({
-      side:THREE.BackSide,
-      depthWrite:false,
-      fog:false,
+      side:THREE.BackSide, depthWrite:false, fog:false,
       uniforms:{
         top:{ value:new THREE.Color(0x243c6e) },
         mid:{ value:new THREE.Color(0xff9a44) },
@@ -635,7 +559,6 @@ class Game {
     });
     this.scene.add(new THREE.Mesh(new THREE.SphereGeometry(780,24,16), mat));
 
-    // Диск солнца + ореол
     const sunMesh=new THREE.Mesh(
       new THREE.SphereGeometry(14,20,16),
       new THREE.MeshBasicMaterial({ color:0xfff4d0, fog:false, toneMapped:false })
@@ -650,25 +573,9 @@ class Game {
     halo.scale.set(150,150,1);
     halo.position.set(0,21,-250);
     this.scene.add(halo);
-
-    // Объёмные лучи вдоль бульвара
-    for(let i=0;i<5;i++){
-      const ray=new THREE.Mesh(
-        new THREE.PlaneGeometry(26+i*8, 190),
-        new THREE.MeshBasicMaterial({
-          map:glowTex(), color:0xffc46a, transparent:true, opacity:0.08,
-          depthWrite:false, blending:THREE.AdditiveBlending, side:THREE.DoubleSide, fog:false
-        })
-      );
-      ray.position.set((i-2)*7, 16, -130);
-      ray.rotation.x=-0.14;
-      ray.rotation.z=(i-2)*0.09;
-      this.scene.add(ray);
-    }
   }
 
   buildWorld(){
-    // Земля
     const ground=new THREE.Mesh(
       new THREE.PlaneGeometry(720,720),
       new THREE.MeshStandardMaterial({ map:cobbleTex(), roughness:0.9 })
@@ -678,7 +585,6 @@ class Game {
     ground.receiveShadow=true;
     this.scene.add(ground);
 
-    // Мокрый асфальт/брусчатка главного бульвара
     const rTex=cobbleTex();
     rTex.anisotropy=this.maxAniso;
     rTex.repeat.set(2,38);
@@ -695,7 +601,6 @@ class Game {
     blvd.receiveShadow=true;
     this.scene.add(blvd);
 
-    // Солнечная дорожка на мокром асфальте (аддитивный блик)
     const sunPath=new THREE.Mesh(
       new THREE.PlaneGeometry(11,260),
       new THREE.MeshBasicMaterial({
@@ -707,7 +612,6 @@ class Game {
     sunPath.position.set(0,0.055,-95);
     this.scene.add(sunPath);
 
-    // Поперечные улицы
     const cTex=cobbleTex();
     cTex.anisotropy=this.maxAniso;
     cTex.repeat.set(16,1);
@@ -720,7 +624,6 @@ class Game {
       this.scene.add(r);
     });
 
-    // Боковые улицы
     const sTex=cobbleTex();
     sTex.anisotropy=this.maxAniso;
     sTex.repeat.set(1,38);
@@ -733,7 +636,6 @@ class Game {
       this.scene.add(r);
     });
 
-    // Тротуары
     const swT=cobbleTex();
     swT.anisotropy=this.maxAniso;
     swT.repeat.set(1,16);
@@ -747,7 +649,6 @@ class Game {
         s.position.set(x,0.06,mid);
         s.receiveShadow=true;
         this.scene.add(s);
-
         const curb=new THREE.Mesh(
           new THREE.BoxGeometry(0.28,0.15,len),
           new THREE.MeshStandardMaterial({ color:0xb4a68e, roughness:0.8 })
@@ -758,7 +659,6 @@ class Game {
       });
     });
 
-    // Зебры
     CROSS_Z.forEach(z=>{
       [z-5.8, z+5.8].forEach(cz=>{
         for(let sx=-6.8; sx<=6.8; sx+=1.4){
@@ -773,7 +673,6 @@ class Game {
       });
     });
 
-    // Трамвайные рельсы
     const railMat=new THREE.MeshStandardMaterial({ color:0xd8be84, metalness:0.94, roughness:0.18 });
     [-1.2, 1.2].forEach(x=>{
       const rail=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.045,370), railMat);
@@ -787,7 +686,6 @@ class Game {
       this.scene.add(groove);
     });
 
-    // Шпалы
     const sleeperGeo=new THREE.BoxGeometry(3.4,0.025,0.28);
     const sleeperMat=new THREE.MeshStandardMaterial({ color:0x5a5048, roughness:0.95 });
     const sleepers=new THREE.InstancedMesh(sleeperGeo, sleeperMat, 88);
@@ -801,7 +699,6 @@ class Game {
     sleepers.receiveShadow=true;
     this.scene.add(sleepers);
 
-    // Опоры и провода
     const poleMat=new THREE.MeshStandardMaterial({ color:0x2c2620, metalness:0.5, roughness:0.6 });
     const wireMat=new THREE.MeshStandardMaterial({ color:0x1a1612, roughness:0.7 });
     for(let z=-165; z<=125; z+=35){
@@ -821,7 +718,6 @@ class Game {
       this.scene.add(wire);
     });
 
-    // Деревья, фонари, лавки, столбики
     const specialZ=[-35,15,58,-85];
     const treePos=[];
     for(let z=-168; z<=118; z+=12.5){
@@ -855,7 +751,6 @@ class Game {
     trunkI.castShadow=true; leafI.castShadow=true; leafI.receiveShadow=true;
     this.scene.add(trunkI, leafI);
 
-    // Фонари
     const lampPos=[];
     for(let z=-162; z<=116; z+=24){
       if(CROSS_Z.some(cz=>Math.abs(z-cz)<7)) continue;
@@ -885,7 +780,6 @@ class Game {
     lampPoleI.instanceMatrix.needsUpdate=true; lampHeadI.instanceMatrix.needsUpdate=true; poolI.instanceMatrix.needsUpdate=true;
     this.scene.add(lampPoleI, lampHeadI, poolI);
 
-    // Лавки
     const benchWood=new THREE.MeshStandardMaterial({ color:0x7a5632, roughness:0.8 });
     const benchIron=new THREE.MeshStandardMaterial({ color:0x24201c, metalness:0.5, roughness:0.5 });
     for(let z=-140; z<=100; z+=31){
@@ -902,7 +796,6 @@ class Game {
       });
     }
 
-    // Столбики безопасности вдоль тротуара
     const bollardGeo=new THREE.CylinderGeometry(0.09,0.11,0.85,8);
     const bollardMat=new THREE.MeshStandardMaterial({ color:0x1e1a16, metalness:0.5, roughness:0.5 });
     const bollardPos=[];
@@ -921,7 +814,6 @@ class Game {
     bollardI.castShadow=true;
     this.scene.add(bollardI);
 
-    // Европейские дома вдоль бульвара
     const defs=[
       { base:'#b88a5a', trim:'#e8d8b8', win:'#ffd27a', sign:'CAFE' },
       { base:'#a86a4a', trim:'#e2c8a0', win:'#ffc86a', sign:'BAKERY' },
@@ -970,7 +862,6 @@ class Game {
       this.scene.add(im);
     });
 
-    // Крыши
     const roofI=new THREE.InstancedMesh(boxG, roofMat, regData.length);
     regData.forEach((b,i)=>{
       dm.position.set(b.x, b.h+0.25, b.z);
@@ -982,7 +873,6 @@ class Game {
     roofI.castShadow=true;
     this.scene.add(roofI);
 
-    // 3D-балконы на домах, смотрящих на бульвар
     const balconyData=[];
     regData.forEach(b=>{
       const fw=b.x + b.nx*(b.w/2);
@@ -1003,12 +893,11 @@ class Game {
       dm.updateMatrix();
       slabI.setMatrixAt(i, dm.matrix);
 
-      // передние перила
       dm.position.set(b.x + b.nx*0.52, b.y+0.45, b.z);
       dm.scale.set(0.06, 0.78, 2.3);
       dm.updateMatrix();
       railI.setMatrixAt(rIdx++, dm.matrix);
-      // боковые перила
+
       [-1.12, 1.12].forEach(dz=>{
         dm.position.set(b.x, b.y+0.45, b.z+dz);
         dm.scale.set(1.1, 0.78, 0.06);
@@ -1020,7 +909,6 @@ class Game {
     slabI.castShadow=true; railI.castShadow=true;
     this.scene.add(slabI, railI);
 
-    // Башня с часами в конце бульвара
     const tower=new THREE.Group();
     const tMat=new THREE.MeshStandardMaterial({ color:0xc89c64, roughness:0.82 });
     const tTrim=new THREE.MeshStandardMaterial({ color:0xead6aa, roughness:0.72 });
@@ -1037,19 +925,9 @@ class Game {
     const cMat=new THREE.MeshBasicMaterial({ map:clockTex(), toneMapped:false });
     const c1=new THREE.Mesh(new THREE.CircleGeometry(3.1,24), cMat); c1.position.set(0,38,4.08); tower.add(c1);
     const c2=new THREE.Mesh(new THREE.CircleGeometry(3.1,24), cMat); c2.position.set(-4.08,38,0); c2.rotation.y=-Math.PI/2; tower.add(c2);
-
-    for(let i=0;i<4;i++){
-      const win=new THREE.Mesh(
-        new THREE.BoxGeometry(1.3,2.4,0.15),
-        new THREE.MeshStandardMaterial({ color:0xffd88a, emissive:0xffb050, emissiveIntensity:1.8 })
-      );
-      win.position.set(i%2?1.8:-1.8, 24+i*3, 5.52);
-      tower.add(win);
-    }
     tower.position.set(0,0,-185);
     this.scene.add(tower);
 
-    // Трамвай
     const tr=tramMesh();
     tr.position.set(0,0,this.tram.z);
     this.scene.add(tr);
@@ -1087,7 +965,6 @@ class Game {
     const darkMat=new THREE.MeshStandardMaterial({ color:0x241c14, roughness:0.7 });
     const roofMat=new THREE.MeshStandardMaterial({ color:0x3a2c22, roughness:0.9 });
 
-    // Внешние/внутренние стены
     this.addBox(g, t, b.totalH, b.lenZ, wallMat, backX, b.totalH/2, 0);
     this.addBox(g, b.depX, b.totalH, t, wallMat, 0, b.totalH/2, -b.lenZ/2);
     this.addBox(g, b.depX, b.totalH, t, wallMat, 0, b.totalH/2, b.lenZ/2);
@@ -1103,7 +980,6 @@ class Game {
 
     const fOut=b.nx>0?1:-1;
 
-    // Окна верхних этажей
     for(let f=1; f<b.floors; f++){
       [-0.3, 0, 0.3].forEach(k=>{
         const wz=k*b.lenZ;
@@ -1122,7 +998,6 @@ class Game {
       });
     }
 
-    // Витрины 1-го этажа
     if(b.type!=='apartment'){
       [-0.31, 0.31].forEach(k=>{
         const wz=k*b.lenZ;
@@ -1137,12 +1012,10 @@ class Game {
       });
     }
 
-    // Дверная рама
     this.addBox(g, 0.22, b.gapH+0.2, 0.22, darkMat, frontX+fOut*0.12, (b.gapH+0.2)/2, -b.gapW/2-0.06);
     this.addBox(g, 0.22, b.gapH+0.2, 0.22, darkMat, frontX+fOut*0.12, (b.gapH+0.2)/2, b.gapW/2+0.06);
     this.addBox(g, 0.24, 0.24, b.gapW+0.5, darkMat, frontX+fOut*0.12, b.gapH+0.12, 0);
 
-    // Вывеска
     const sTex=signTex(b.name, b.signCol, b.sub);
     const sMat=new THREE.MeshBasicMaterial({ map:sTex, transparent:true, toneMapped:false, side:THREE.DoubleSide });
     const sign=new THREE.Mesh(new THREE.PlaneGeometry(4.6,1.15), sMat);
@@ -1150,14 +1023,6 @@ class Game {
     sign.rotation.y=b.nx>0?Math.PI/2:-Math.PI/2;
     g.add(sign);
 
-    // Козырёк
-    if(b.type==='cafe' || b.type==='gun'){
-      const awMat=new THREE.MeshStandardMaterial({ color:b.type==='cafe'?0x9a2e4a:0x8a5a1a, roughness:0.7 });
-      const aw=this.addBox(g, 1.1, 0.12, b.gapW+1.2, awMat, frontX+fOut*0.62, b.gapH+0.42, 0);
-      aw.rotation.z=b.nx>0?-0.2:0.2;
-    }
-
-    // Ореол у входа
     const glow=new THREE.Sprite(new THREE.SpriteMaterial({
       map:glowTex(), color:b.accent, transparent:true, opacity:0.65,
       depthWrite:false, blending:THREE.AdditiveBlending
@@ -1166,7 +1031,6 @@ class Game {
     glow.position.set(frontX+fOut*1.15, 1.55, 0);
     g.add(glow);
 
-    // Открывающаяся дверь
     const hinge=new THREE.Group();
     hinge.position.set(frontX, b.gapH/2+0.05, b.gapW/2-0.12);
     g.add(hinge);
@@ -1175,25 +1039,8 @@ class Game {
       color:b.type==='apartment'?0x4a3422:0x2a2622, roughness:0.55, metalness:0.2
     });
     this.addBox(hinge, 0.08, b.gapH-0.15, b.gapW-0.22, doorMat, 0, 0, -(b.gapW-0.22)/2);
-
-    if(b.type!=='apartment'){
-      const dg=new THREE.Mesh(
-        new THREE.BoxGeometry(0.09,1.5,0.7),
-        new THREE.MeshStandardMaterial({ color:0xffd890, emissive:0xffb450, emissiveIntensity:1.15 })
-      );
-      dg.position.set(0, 0.15, -(b.gapW-0.22)/2);
-      hinge.add(dg);
-    }
-
-    const handle=new THREE.Mesh(
-      new THREE.SphereGeometry(0.06,8,8),
-      new THREE.MeshStandardMaterial({ color:0xd8b060, metalness:0.9, roughness:0.25 })
-    );
-    handle.position.set(fOut*0.08, -0.05, -(b.gapW-0.22)+0.25);
-    hinge.add(handle);
     b.door=hinge;
 
-    // Коллизии стен снаружи
     const wx=b.x, wz=b.z;
     this.blocks.push({ x:wx+b.nx*(b.depX/2), z:wz-segMid, w:t+0.2, d:segLen });
     this.blocks.push({ x:wx+b.nx*(b.depX/2), z:wz+segMid, w:t+0.2, d:segLen });
@@ -1208,7 +1055,6 @@ class Game {
     b.backWX=b.x-b.nx*b.depX/2;
     b.doorW={ x:b.frontWX, z:b.z };
 
-    // Интерьеры
     const floorWood=new THREE.MeshStandardMaterial({ map:woodTex(), roughness:0.75 });
     const floorTile=new THREE.MeshStandardMaterial({ map:tileTex(), roughness:0.65 });
     const ceilMat=new THREE.MeshStandardMaterial({ color:0x2e241a, roughness:0.9 });
@@ -1233,21 +1079,6 @@ class Game {
       pl.position.set(0, b.floorH-0.5, 0);
       fg.add(pl);
 
-      [[-2,-2],[2,2],[-2,2],[2,-2]].forEach(([lx,lz])=>{
-        const bulb=new THREE.Mesh(
-          new THREE.SphereGeometry(0.13,8,8),
-          new THREE.MeshBasicMaterial({ color:0xffe6b8, toneMapped:false })
-        );
-        bulb.position.set(lx, b.floorH-0.28, lz);
-        fg.add(bulb);
-        const cord=new THREE.Mesh(
-          new THREE.CylinderGeometry(0.015,0.015,0.3,5),
-          new THREE.MeshStandardMaterial({ color:0x1a1612 })
-        );
-        cord.position.set(lx, b.floorH-0.12, lz);
-        fg.add(cord);
-      });
-
       const addBlk=(lx,lz,w,d)=>b.blocks.push({ x:b.x+lx, z:b.z+lz, w, d, floor:f });
 
       if(b.type==='cafe'){
@@ -1255,9 +1086,6 @@ class Game {
         this.addBox(fg, 1.1, 1.05, 6.2, counterMat, cx, 0.525, 0);
         this.addBox(fg, 1.3, 0.1, 6.5, new THREE.MeshStandardMaterial({ color:0xe8d8b8, roughness:0.4 }), cx, 1.07, 0);
         addBlk(cx, 0, 1.3, 6.5);
-
-        this.addBox(fg, 0.7, 0.65, 1.1, metalMat, cx, 1.02, -2.0);
-        this.addBox(fg, 0.8, 0.5, 1.4, new THREE.MeshStandardMaterial({ color:0xffe4b0, emissive:0xffb050, emissiveIntensity:0.95, transparent:true, opacity:0.82 }), cx, 1.02, 1.6);
 
         const barista=makeHuman({ shirt:0x6a2a2a, pants:0x1e1e24, jacket:false });
         const bx=-b.nx*5.2, bz=-0.4;
@@ -1272,25 +1100,8 @@ class Game {
           top.position.set(tx, 0.76, tz); top.castShadow=true; fg.add(top);
           const leg=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.1,0.74,8), metalMat);
           leg.position.set(tx, 0.38, tz); fg.add(leg);
-          [[0,0.78],[0.78,0],[0,-0.78],[-0.78,0]].forEach(([ox,oz])=>{
-            const ch=new THREE.Group();
-            const seat=new THREE.Mesh(new THREE.BoxGeometry(0.4,0.06,0.4), woodMat); seat.position.y=0.45; ch.add(seat);
-            const bk=new THREE.Mesh(new THREE.BoxGeometry(0.4,0.45,0.06), woodMat); bk.position.set(0,0.68,-0.18); ch.add(bk);
-            const cl=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.45,6), metalMat); cl.position.y=0.22; ch.add(cl);
-            ch.position.set(tx+ox, 0, tz+oz);
-            ch.lookAt(tx, 0, tz);
-            fg.add(ch);
-          });
           addBlk(tx, tz, 1.1, 1.1);
         });
-
-        const ns=new THREE.Mesh(
-          new THREE.PlaneGeometry(3.2,1.2),
-          new THREE.MeshBasicMaterial({ map:signTex('КАВА','#ff7ab8','FRESH COFFEE'), transparent:true, toneMapped:false })
-        );
-        ns.position.set(-b.nx*(b.depX/2-0.25), 2.5, 0);
-        ns.rotation.y=b.nx>0?-Math.PI/2:Math.PI/2;
-        fg.add(ns);
       }
 
       if(b.type==='gun'){
@@ -1304,16 +1115,6 @@ class Game {
         fg.add(glassTop);
         addBlk(cx, 0, 1.2, 6.2);
 
-        for(let i=-2;i<=2;i++){
-          const gun=new THREE.Mesh(
-            new THREE.BoxGeometry(0.14,0.12,0.7),
-            new THREE.MeshStandardMaterial({ color:0x2a2c32, metalness:0.9, roughness:0.25 })
-          );
-          gun.position.set(cx, 0.86, i*1.05);
-          gun.rotation.y=Math.PI/2;
-          fg.add(gun);
-        }
-
         const seller=makeHuman({ shirt:0x3a3a40, pants:0x1a1c22, jacket:true });
         const sx=-b.nx*5.0, sz=-1.0;
         seller.position.set(sx, 0, sz);
@@ -1321,117 +1122,22 @@ class Game {
         fg.add(seller);
         animateHuman(seller, 0.3, 0.06, false, false);
         b.specialPoint=new THREE.Vector3(b.x+sx, b.z+sz);
-
-        const rw=new THREE.Mesh(
-          new THREE.BoxGeometry(0.16,2.4,7.2),
-          new THREE.MeshStandardMaterial({ color:0x1a1612, roughness:0.6 })
-        );
-        rw.position.set(-b.nx*(b.depX/2-0.5), 1.9, 0);
-        fg.add(rw);
-
-        for(let r=0;r<2;r++) for(let i=-3;i<=3;i++){
-          const g2=new THREE.Mesh(
-            new THREE.BoxGeometry(0.1,0.16,0.9),
-            new THREE.MeshStandardMaterial({ color:r?0x8a8478:0x2a2c32, metalness:0.9, roughness:0.25 })
-          );
-          g2.position.set(-b.nx*(b.depX/2-0.68), 2.35-r*0.85, i*1.0);
-          g2.rotation.y=Math.PI/2;
-          fg.add(g2);
-        }
-
-        const ns=new THREE.Mesh(
-          new THREE.PlaneGeometry(3.6,1.1),
-          new THREE.MeshBasicMaterial({ map:signTex('GUNS','#ffbb33','AMMO • ARMS'), transparent:true, toneMapped:false })
-        );
-        ns.position.set(-b.nx*(b.depX/2-0.3), 3.15, 0);
-        ns.rotation.y=b.nx>0?-Math.PI/2:Math.PI/2;
-        fg.add(ns);
-
-        [[-b.nx*1.6,-4.2],[-b.nx*1.6,4.2]].forEach(([bx,bz])=>{
-          this.addBox(fg, 0.9, 0.7, 0.9, new THREE.MeshStandardMaterial({ color:0x5a4a2a, roughness:0.85 }), bx, 0.35, bz);
-          addBlk(bx, bz, 1.0, 1.0);
-        });
-
-        const target=new THREE.Mesh(
-          new THREE.CircleGeometry(0.6,18),
-          new THREE.MeshBasicMaterial({ map:cvTex(128,128,(x,s)=>{
-            x.fillStyle='#f0e8d8'; x.fillRect(0,0,s,s);
-            [50,34,18].forEach((r,i)=>{ x.fillStyle=i%2?'#f0e8d8':'#c8281a'; x.beginPath(); x.arc(64,64,r,0,Math.PI*2); x.fill(); });
-          }) })
-        );
-        target.position.set(b.nx*(b.depX/2-0.3), 1.8, 0);
-        target.rotation.y=b.nx>0?-Math.PI/2:Math.PI/2;
-        fg.add(target);
       }
 
       if(b.type==='apartment'){
         const ex=-b.nx*(b.depX/2-0.22);
         this.addBox(fg, 0.16, 2.35, 1.7, new THREE.MeshStandardMaterial({ color:0x5a5650, metalness:0.7, roughness:0.35 }), ex, 1.2, 0);
         this.addBox(fg, 0.08, 2.1, 1.3, new THREE.MeshStandardMaterial({ color:0x8a8a8a, metalness:0.85, roughness:0.25 }), ex+b.nx*0.1, 1.15, 0);
-        const btn=new THREE.Mesh(new THREE.SphereGeometry(0.06,8,8), new THREE.MeshBasicMaterial({ color:0xffaa33, toneMapped:false }));
-        btn.position.set(ex+b.nx*0.18, 1.2, 1.05);
-        fg.add(btn);
         b.elevatorPoint=new THREE.Vector3(b.x+(-b.nx*(b.depX/2-1.5)), 0, b.z);
-
         if(f===0){
-          for(let i=0;i<3;i++) for(let r=0;r<2;r++){
-            this.addBox(
-              fg, 0.08, 0.3, 0.55,
-              new THREE.MeshStandardMaterial({ color:0x6a665e, metalness:0.6, roughness:0.4 }),
-              b.nx*2.2, 1.25+r*0.36, -b.lenZ/2+0.45+i*0.62
-            );
-          }
           const rug=new THREE.Mesh(
             new THREE.PlaneGeometry(2.4,3.6),
             new THREE.MeshStandardMaterial({ color:0x7a2a2a, roughness:0.9 })
           );
           rug.rotation.x=-Math.PI/2; rug.position.set(0,0.015,0); fg.add(rug);
-
-          for(let i=0;i<6;i++){
-            this.addBox(
-              fg, 1.6, 0.16, 0.34,
-              new THREE.MeshStandardMaterial({ color:0x8a8478, roughness:0.8 }),
-              b.nx*3.6, 0.16+i*0.28, b.lenZ/2-1.2-i*0.36
-            );
-          }
-
-          [[b.nx*1.0,-b.lenZ/2+1.2],[b.nx*1.0,b.lenZ/2-1.2]].forEach(([px,pz])=>{
-            const pot=new THREE.Mesh(
-              new THREE.CylinderGeometry(0.22,0.17,0.4,8),
-              new THREE.MeshStandardMaterial({ color:0x8a4a2a, roughness:0.8 })
-            );
-            pot.position.set(px,0.2,pz); fg.add(pot);
-            const pl=new THREE.Mesh(
-              new THREE.IcosahedronGeometry(0.42,1),
-              new THREE.MeshStandardMaterial({ color:0x4a7a32, roughness:0.85 })
-            );
-            pl.position.set(px,0.85,pz); fg.add(pl);
-          });
         } else {
           [-4.4, 4.4].forEach(dz=>{
-            this.addBox(
-              fg, 0.14, 2.15, 1.1,
-              new THREE.MeshStandardMaterial({ color:0x5a3a22, roughness:0.6 }),
-              ex+b.nx*0.04, 1.08, dz
-            );
-            const num=new THREE.Mesh(
-              new THREE.PlaneGeometry(0.5,0.24),
-              new THREE.MeshBasicMaterial({ map:plateTex(String(f*10+Math.round(dz)+30)) })
-            );
-            num.position.set(ex+b.nx*0.13, 1.75, dz);
-            num.rotation.y=b.nx>0?Math.PI/2:-Math.PI/2;
-            fg.add(num);
-          });
-          this.addBox(fg, 2.6, 0.08, 0.5, woodMat, b.nx*3.2, 0.45, -b.lenZ/2+1.4);
-          addBlk(b.nx*3.2, -b.lenZ/2+1.4, 2.7, 0.6);
-
-          [-3,3].forEach(lz=>{
-            const br=new THREE.Mesh(
-              new THREE.SphereGeometry(0.11,8,8),
-              new THREE.MeshBasicMaterial({ color:0xffd9a0, toneMapped:false })
-            );
-            br.position.set(b.nx*(b.depX/2-0.5), 2.3, lz);
-            fg.add(br);
+            this.addBox(fg, 0.14, 2.15, 1.1, new THREE.MeshStandardMaterial({ color:0x5a3a22, roughness:0.6 }), ex+b.nx*0.04, 1.08, dz);
           });
         }
       }
@@ -1510,13 +1216,7 @@ class Game {
         new THREE.MeshStandardMaterial({ color:0x2a8a4a, emissive:0x116633, emissiveIntensity:0.85, roughness:0.5 })
       );
       box.position.y=0.5;
-      box.rotation.y=Math.random()*3;
       g.add(box);
-      const gl=new THREE.Sprite(new THREE.SpriteMaterial({
-        map:glowTex(), color:0x66ff88, transparent:true, opacity:0.65,
-        depthWrite:false, blending:THREE.AdditiveBlending
-      }));
-      gl.scale.set(2.2,2.2,1); gl.position.y=0.55; g.add(gl);
       g.position.set(x,0.06,z);
       this.scene.add(g);
       this.pickups.push({ group:g, x, z, active:true, t:0 });
@@ -1574,9 +1274,7 @@ class Game {
       const fl=document.body.classList.contains('fl');
       const w=fl?innerHeight:innerWidth, h=fl?innerWidth:innerHeight;
       const cx=innerWidth/2, cy=innerHeight/2;
-      if(fl){
-        return { x:cx+(e.clientY-cy), y:cy-(e.clientX-cx), w, h };
-      }
+      if(fl) return { x:cx+(e.clientY-cy), y:cy-(e.clientX-cx), w, h };
       return { x:e.clientX, y:e.clientY, w, h };
     };
 
@@ -2351,7 +2049,12 @@ class Game {
     const desired=target.clone().addScaledVector(fwd, -horiz);
     desired.y=target.y+vert;
 
-    this.camera.position.lerp(desired, 1-Math.pow(0.0015, dt));
+    if(!this._camSnapped){
+      this.camera.position.copy(desired);
+      this._camSnapped=true;
+    } else {
+      this.camera.position.lerp(desired, 1-Math.pow(0.0015, dt));
+    }
     this.camera.lookAt(target);
 
     let tf=this.baseFov;
@@ -2526,8 +2229,10 @@ function boot(){
     new Game();
   } catch (e) {
     console.error('GranformOne start error:', e);
-    const t=document.getElementById('loadTxt');
-    if(t) t.textContent='Ошибка: ' + (e && e.message ? e.message : e);
+    const div=document.createElement('div');
+    div.style.cssText='position:fixed;inset:0;z-index:9999;background:#200;color:#ff8888;font:14px monospace;padding:16px;white-space:pre-wrap';
+    div.textContent='Ошибка запуска GranformOne:\n'+(e && e.stack ? e.stack : e);
+    document.body.appendChild(div);
   }
 }
 
