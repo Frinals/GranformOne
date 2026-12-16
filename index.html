@@ -2,165 +2,119 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>VICE GRID 2.0 — 3D Neon City</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>VICE GRID 4.0</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { width: 100%; height: 100%; overflow: hidden; background: #05050a;
-    font-family: 'Segoe UI', Arial, sans-serif; user-select: none; touch-action: none; }
-  #game { display: block; width: 100%; height: 100%; }
-
-  /* Стартовый экран */
-  #startOverlay {
-    position: fixed; inset: 0; z-index: 50;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 18px; cursor: pointer; text-align: center; padding: 20px;
-    background: radial-gradient(circle at 50% 40%, #2b0052 0%, #0b0018 65%, #000 100%);
-  }
-  #startOverlay h1 {
-    font-size: clamp(2rem, 8vw, 4.2rem); letter-spacing: 8px; font-weight: 900;
-    color: #ff2bd6; text-shadow: 0 0 20px #ff2bd6, 0 0 55px #ff2bd6;
-  }
-  #startOverlay h2 {
-    font-size: clamp(0.8rem, 2.5vw, 1.1rem); letter-spacing: 4px; color: #44eaff;
-    text-shadow: 0 0 12px #44eaff; font-weight: 600;
-  }
-  #startOverlay p { color: #ccc; font-size: 0.85rem; line-height: 1.7; max-width: 420px; opacity: 0.85; }
-  #newGameBtn {
-    margin-top: 8px; padding: 16px 46px; font-size: 1.05rem; font-weight: bold; letter-spacing: 4px;
-    background: linear-gradient(90deg, #ff2bd6, #7a2bff); border: none; color: #fff;
-    cursor: pointer; border-radius: 4px; box-shadow: 0 0 30px rgba(255,43,214,0.7);
-    transition: transform 0.15s, box-shadow 0.15s;
-  }
-  #newGameBtn:active { transform: scale(0.96); }
-  #newGameBtn:hover { box-shadow: 0 0 45px rgba(255,43,214,1); }
-
-  /* Верхний левый HUD */
-  #hudTop {
-    position: fixed; top: 12px; left: 12px; z-index: 20;
-    color: #fff; font-size: 14px; line-height: 1.5; pointer-events: none;
-    text-shadow: 0 0 8px #000, 0 0 3px #000;
-  }
-  .hud-money { color: #44ff88; font-weight: bold; font-size: 18px; letter-spacing: 1px; }
-  .hud-stars { color: #ffdd33; font-size: 18px; letter-spacing: 3px; text-shadow: 0 0 10px #ffaa00; }
-  .hud-bars { margin-top: 4px; }
-  .bar-bg {
-    width: 130px; height: 8px; background: rgba(0,0,0,0.6);
-    border: 1px solid rgba(255,255,255,0.3); border-radius: 4px; overflow: hidden; margin-bottom: 4px;
-  }
-  .bar-fill { height: 100%; transition: width 0.2s; }
-  #hpBar { background: linear-gradient(90deg, #ff2244, #ff6688); width: 100%; }
-  #arBar { background: linear-gradient(90deg, #2288ff, #44eeff); width: 100%; }
-
-  /* Нижний левый инфо-блок */
-  #hud {
-    position: fixed; bottom: 14px; left: 14px; z-index: 20;
-    color: #fff; font-size: 12px; letter-spacing: 0.8px; line-height: 1.5;
-    text-shadow: 0 0 8px #000; pointer-events: none; max-width: 48vw;
-  }
-
-  /* Подсказка сверху */
-  #prompt {
-    position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
-    z-index: 30; color: #ffee44; font-size: 14px; font-weight: bold; letter-spacing: 1px;
-    text-shadow: 0 0 10px #000; padding: 7px 16px;
-    border: 1px solid #ffee44; border-radius: 6px;
-    background: rgba(0,0,0,0.65); display: none; pointer-events: none; text-align: center;
-  }
-
-  /* Миникарта */
-  #minimap {
-    position: fixed; top: 12px; right: 12px; z-index: 20;
-    width: 112px; height: 112px; border: 2px solid rgba(255,43,214,0.8);
-    border-radius: 50%; background: rgba(5,5,15,0.65); pointer-events: none;
-    box-shadow: 0 0 18px rgba(255,43,214,0.5);
-  }
-
-  /* Экранные кнопки (тач) */
-  #touchControls { position: fixed; inset: 0; z-index: 25; pointer-events: none; display: none; }
-  .pad {
-    position: absolute; bottom: 18px; left: 14px;
-    display: grid; grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(3, 52px);
-    gap: 4px; pointer-events: auto;
-  }
-  .actions {
-    position: absolute; bottom: 18px; right: 14px;
-    display: grid; grid-template-columns: repeat(2, 60px); gap: 8px;
-    pointer-events: auto;
-  }
-  .pad button, .actions button {
-    background: rgba(18, 18, 35, 0.72); color: #fff; border: 1.5px solid rgba(255,43,214,0.7);
-    border-radius: 10px; font-size: 16px; font-weight: bold;
-    display: flex; align-items: center; justify-content: center;
-    touch-action: none; cursor: pointer; box-shadow: 0 0 10px rgba(0,0,0,0.5);
-  }
-  .pad button:active, .actions button:active {
-    background: rgba(255,43,214,0.85); color: #000;
-  }
-  .pad .up    { grid-column: 2; grid-row: 1; }
-  .pad .left  { grid-column: 1; grid-row: 2; }
-  .pad .down  { grid-column: 2; grid-row: 3; }
-  .pad .right { grid-column: 3; grid-row: 2; }
-
-  .actions button { height: 52px; font-size: 11px; letter-spacing: 0.5px; }
-  .actions .shoot { border-color: #ff4433; background: rgba(80, 10, 10, 0.78); }
-  .actions .shoot:active { background: #ff4433; }
-  .actions .wide { grid-column: span 2; }
-
-  .hidden { display: none !important; }
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#04040a;font-family:'Segoe UI',Arial,sans-serif;user-select:none;touch-action:none}
+#rot{position:fixed;width:100vw;height:100vh;top:0;left:0;overflow:hidden;background:#04040a}
+body.fl #rot{width:100vh;height:100vw;top:50%;left:50%;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center}
+#game{display:block;width:100%;height:100%}
+#ov{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:14px;cursor:pointer;background:radial-gradient(circle at 50% 42%,#2e0056 0%,#0b0018 62%,#000 100%)}
+#ov h1{font-size:clamp(1.7rem,6vw,3.4rem);letter-spacing:7px;font-weight:900;color:#ff2bd6;text-shadow:0 0 20px #ff2bd6,0 0 55px #ff2bd6}
+#ov h2{font-size:clamp(.7rem,2vw,.95rem);letter-spacing:4px;color:#44eaff;text-shadow:0 0 12px #44eaff}
+#ov p{color:#d6d6e6;font-size:clamp(.62rem,1.6vw,.78rem);line-height:1.5;max-width:520px}
+#btn{margin-top:4px;padding:12px 38px;font-size:.95rem;font-weight:800;letter-spacing:3px;background:linear-gradient(90deg,#ff2bd6,#7a2bff);border:none;color:#fff;cursor:pointer;border-radius:5px;box-shadow:0 0 28px rgba(255,43,214,.75)}
+#top{position:absolute;top:7px;left:9px;z-index:20;color:#fff;font-size:11.5px;line-height:1.35;text-shadow:0 0 8px #000;pointer-events:none}
+.money{color:#44ff88;font-weight:800;font-size:16px}
+.stars{color:#ffdd33;font-size:16px;letter-spacing:2px;text-shadow:0 0 10px #ffaa00}
+.bar{width:112px;height:7px;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.28);border-radius:4px;overflow:hidden;margin-top:3px}
+.bar div{height:100%;transition:width .12s}
+#hpF{background:linear-gradient(90deg,#ff2244,#ff6688);width:100%}
+#arF{background:linear-gradient(90deg,#2288ff,#44eeff);width:100%}
+#wep{margin-top:2px;color:#ffee88;font-weight:700;font-size:11px;text-shadow:0 0 6px #000}
+#hud{position:absolute;bottom:7px;left:9px;z-index:20;color:#fff;font-size:10px;line-height:1.32;text-shadow:0 0 8px #000;pointer-events:none;max-width:36vw}
+#prompt{position:absolute;top:7px;left:50%;transform:translateX(-50%);z-index:35;color:#ffee44;font-size:12px;font-weight:700;padding:5px 12px;border:1px solid #ffee44;border-radius:6px;background:rgba(0,0,0,.72);display:none;pointer-events:none;text-align:center;max-width:45vw;text-shadow:0 0 8px #000}
+#mmW{position:absolute;top:7px;right:7px;z-index:25;width:96px;height:96px;cursor:pointer;border:2px solid rgba(255,43,214,.85);border-radius:50%;background:rgba(5,5,15,.75);box-shadow:0 0 16px rgba(255,43,214,.55);overflow:hidden}
+#mm{width:100%;height:100%;display:block}
+#mmT{position:absolute;bottom:1px;left:50%;transform:translateX(-50%);font-size:7.5px;color:#fff;background:rgba(0,0,0,.72);padding:1px 5px;border-radius:4px;white-space:nowrap}
+#fmO{position:absolute;inset:0;z-index:70;background:rgba(3,4,12,.93);display:none;align-items:center;justify-content:center;padding:10px}
+#fmO.open{display:flex}
+#fmB{position:relative;width:min(88vw,540px);height:min(84vh,400px);background:#080a16;border:2px solid #ff2bd6;border-radius:10px;box-shadow:0 0 35px rgba(255,43,214,.5);padding:8px;display:flex;flex-direction:column;gap:6px}
+#fmH{display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:11px;font-weight:700;letter-spacing:1px}
+#fmC{background:#ff2bd6;color:#000;border:none;border-radius:4px;padding:4px 10px;font-weight:800;cursor:pointer;font-size:11px}
+#fmCv{flex:1;width:100%;height:100%;background:#050712;border:1px solid rgba(255,255,255,.15);border-radius:6px}
+#fmL{display:flex;flex-wrap:wrap;gap:8px;color:#ccc;font-size:9px}
+.ld{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:3px;vertical-align:middle}
+#shop{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);z-index:40;display:none;gap:5px;background:rgba(10,8,20,.92);border:1px solid #ffaa22;border-radius:8px;padding:5px 6px;box-shadow:0 0 20px rgba(255,170,34,.4);flex-wrap:wrap;justify-content:center;max-width:78vw}
+#shop.open{display:flex}
+.sb{background:#1c1428;color:#ffdd88;border:1px solid #ffaa22;border-radius:5px;padding:4px 7px;font-size:9.5px;font-weight:700;cursor:pointer}
+.sb:active{background:#ffaa22;color:#000}
+#tc{position:absolute;inset:0;z-index:30;pointer-events:none;display:none}
+.pad{position:absolute;bottom:10px;left:8px;display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(3,42px);gap:3px;pointer-events:auto}
+.act{position:absolute;bottom:10px;right:8px;display:grid;grid-template-columns:repeat(2,52px);gap:4px;pointer-events:auto}
+.pad button,.act button{background:rgba(16,16,34,.74);color:#fff;border:1.3px solid rgba(255,43,214,.72);border-radius:8px;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:pointer}
+.pad button:active,.act button:active{background:rgba(255,43,214,.85);color:#000}
+.pad .up{grid-column:2;grid-row:1}.pad .lf{grid-column:1;grid-row:2}.pad .dn{grid-column:2;grid-row:3}.pad .rt{grid-column:3;grid-row:2}
+.act button{height:42px;font-size:9px}
+.act .shoot{border-color:#ff4433;background:rgba(90,12,12,.78)}
+.act .shoot:active{background:#ff4433}
+.act .wide{grid-column:span 2}
+#dmg{position:absolute;inset:0;z-index:15;pointer-events:none;background:radial-gradient(circle,transparent 55%,rgba(255,0,0,.55) 100%);opacity:0;transition:opacity .25s}
+#dead{position:absolute;inset:0;z-index:80;background:rgba(20,0,0,.82);display:none;flex-direction:column;align-items:center;justify-content:center;color:#ff2233;font-size:2rem;font-weight:900;letter-spacing:8px;text-shadow:0 0 25px #ff0033}
+#dead small{color:#fff;font-size:.9rem;letter-spacing:3px;margin-top:12px;font-weight:600}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
-
+<div id="rot">
 <canvas id="game"></canvas>
-<canvas id="minimap" width="224" height="224"></canvas>
-
-<div id="startOverlay">
-  <h1>VICE GRID</h1>
-  <h2>NEON CITY 3D</h2>
-  <p>
-    WASD / стрелки — движение и руль • Shift — бег • E — сесть/выйти из машины<br>
-    F — стрелять • H / Space — нитро и ручник • Собирай неоновые миссии за $500
-  </p>
-  <button id="newGameBtn">НАЧАТЬ ИГРУ</button>
+<div id="dmg"></div>
+<div id="mmW"><canvas id="mm" width="200" height="200"></canvas><div id="mmT">КАРТА</div></div>
+<div id="ov">
+<h1>VICE GRID</h1>
+<h2>REAL CITY 4.0</h2>
+<p>WASD — идти • Shift — бег • E — машина/войти/этаж/выйти • F — стрелять • R — перезарядка • H — нитро<br>Осторожно: полиция может выйти из машины и открыть огонь. При смерти теряешь 30% денег.</p>
+<button id="btn">НАЧАТЬ</button>
 </div>
-
-<div id="hudTop" class="hidden">
-  <div class="hud-money">$<span id="moneyVal">0</span></div>
-  <div class="hud-stars" id="starsVal">☆☆☆☆☆</div>
-  <div class="hud-bars">
-    <div class="bar-bg"><div id="hpBar" class="bar-fill"></div></div>
-    <div class="bar-bg"><div id="arBar" class="bar-fill"></div></div>
-  </div>
+<div id="top" class="hidden">
+<div class="money">$<span id="mv">0</span></div>
+<div class="stars" id="sv">☆☆☆☆☆</div>
+<div class="bar"><div id="hpF"></div></div>
+<div class="bar"><div id="arF"></div></div>
+<div id="wep">ПИСТОЛЕТ 30/90</div>
 </div>
-
 <div id="prompt"></div>
 <div id="hud" class="hidden"></div>
-
-<div id="touchControls">
-  <div class="pad">
-    <button data-key="KeyW" class="up">▲</button>
-    <button data-key="KeyA" class="left">◀</button>
-    <button data-key="KeyS" class="down">▼</button>
-    <button data-key="KeyD" class="right">▶</button>
-  </div>
-  <div class="actions">
-    <button data-key="KeyF" class="shoot wide">СТРЕЛЬБА (F)</button>
-    <button data-key="KeyE">ТРАНСПОРТ</button>
-    <button data-key="Space">РУЧНИК</button>
-    <button data-key="ShiftLeft">БЕГ</button>
-    <button data-key="KeyH">НИТРО</button>
-  </div>
+<div id="shop">
+<button class="sb" data-b="pistol">ПИСТОЛЕТ $200</button>
+<button class="sb" data-b="smg">ПП $400</button>
+<button class="sb" data-b="shotgun">ДРОБОВИК $700</button>
+<button class="sb" data-b="rifle">ВИНТОВКА $1100</button>
+<button class="sb" data-b="ammo">ПАТРОНЫ $80</button>
+<button class="sb" data-b="armor">БРОНЯ $250</button>
 </div>
-
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
-  }
-}
-</script>
+<div id="tc">
+<div class="pad">
+<button data-k="KeyW" class="up">▲</button>
+<button data-k="KeyA" class="lf">◀</button>
+<button data-k="KeyS" class="dn">▼</button>
+<button data-k="KeyD" class="rt">▶</button>
+</div>
+<div class="act">
+<button data-k="KeyF" class="shoot wide">ОГОНЬ</button>
+<button data-k="KeyE">E</button>
+<button data-k="Space">РУЧНИК</button>
+<button data-k="ShiftLeft">БЕГ</button>
+<button data-k="KeyH">НИТРО</button>
+</div>
+</div>
+<div id="fmO">
+<div id="fmB">
+<div id="fmH"><span>КАРТА ГОРОДА</span><button id="fmC">ЗАКРЫТЬ ✕</button></div>
+<canvas id="fmCv" width="640" height="640"></canvas>
+<div id="fmL">
+<span><i class="ld" style="background:#22ffff"></i>Игрок</span>
+<span><i class="ld" style="background:#44aaff"></i>Вход</span>
+<span><i class="ld" style="background:#ffaa22"></i>GUN SHOP</span>
+<span><i class="ld" style="background:#ffee22"></i>Миссия</span>
+<span><i class="ld" style="background:#ff3355"></i>Полиция</span>
+</div>
+</div>
+</div>
+<div id="dead">WASTED<small>−30% денег • возрождение...</small></div>
+</div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
 <script type="module" src="./game.js"></script>
-
 </body>
 </html>
