@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>VICE GRID 3D</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { width: 100%; height: 100%; overflow: hidden; background: #000;
-    font-family: Arial, Helvetica, sans-serif; user-select: none; }
+    font-family: Arial, Helvetica, sans-serif; user-select: none; touch-action: none; }
   #game { display: block; width: 100%; height: 100%; }
 
   #startOverlay {
-    position: fixed; inset: 0; z-index: 10;
+    position: fixed; inset: 0; z-index: 50;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 22px; cursor: pointer;
     background: radial-gradient(circle at 50% 40%, #2a004a 0%, #0a0015 60%, #000 100%);
@@ -29,25 +29,85 @@
   #newGameBtn:hover { background: #ff2bd6; color: #000; box-shadow: 0 0 40px #ff2bd6; }
 
   #hud {
-    position: fixed; bottom: 18px; left: 18px; z-index: 5;
-    color: #fff; font-size: 13px; letter-spacing: 1px;
+    position: fixed; bottom: 14px; left: 14px; z-index: 20;
+    color: #fff; font-size: 12px; letter-spacing: 1px; line-height: 1.5;
     text-shadow: 0 0 8px #000, 0 0 3px #000;
     pointer-events: none;
   }
+  #prompt {
+    position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+    z-index: 30; color: #ffee44; font-size: 15px; letter-spacing: 1px;
+    text-shadow: 0 0 10px #000; padding: 7px 16px;
+    border: 1px solid #ffee44; border-radius: 4px;
+    background: rgba(0,0,0,0.6); display: none; pointer-events: none;
+  }
+  #minimap {
+    position: fixed; top: 12px; right: 12px; z-index: 20;
+    width: 110px; height: 110px; border: 2px solid rgba(255,43,214,0.7);
+    border-radius: 50%; background: rgba(0,0,0,0.55); pointer-events: none;
+  }
+
+  /* --- Touch controls --- */
+  #touchControls {
+    position: fixed; inset: 0; z-index: 25;
+    pointer-events: none; display: none;
+  }
+  .pad {
+    position: absolute; bottom: 20px; left: 16px;
+    display: grid; grid-template-columns: repeat(3, 54px); grid-template-rows: repeat(3, 54px);
+    gap: 4px; pointer-events: auto;
+  }
+  .pad button, .actions button {
+    background: rgba(20, 20, 35, 0.65); color: #fff; border: 1px solid rgba(255,43,214,0.65);
+    border-radius: 10px; font-size: 18px; font-weight: bold;
+    display: flex; align-items: center; justify-content: center;
+    touch-action: none; cursor: pointer;
+  }
+  .pad button:active, .actions button:active {
+    background: rgba(255,43,214,0.75); color: #000;
+  }
+  .pad .up    { grid-column: 2; grid-row: 1; }
+  .pad .left  { grid-column: 1; grid-row: 2; }
+  .pad .down  { grid-column: 2; grid-row: 3; }
+  .pad .right { grid-column: 3; grid-row: 2; }
+
+  .actions {
+    position: absolute; bottom: 20px; right: 16px;
+    display: grid; grid-template-columns: repeat(2, 62px); gap: 8px;
+    pointer-events: auto;
+  }
+  .actions button { height: 54px; font-size: 12px; letter-spacing: 1px; }
+  .actions .wide { grid-column: span 2; }
   .hidden { display: none !important; }
 </style>
 </head>
 <body>
 
 <canvas id="game"></canvas>
+<canvas id="minimap" width="220" height="220"></canvas>
 
 <div id="startOverlay">
   <h1>VICE GRID</h1>
-  <p>3D CITY DRIVING</p>
+  <p>3D CITY — ON FOOT &amp; DRIVING</p>
   <button id="newGameBtn">NEW GAME</button>
 </div>
 
-<div id="hud" class="hidden">SPEED: 0 km/h</div>
+<div id="prompt"></div>
+<div id="hud" class="hidden"></div>
+
+<div id="touchControls">
+  <div class="pad">
+    <button data-key="KeyW" class="up">▲</button>
+    <button data-key="KeyA" class="left">◀</button>
+    <button data-key="KeyS" class="down">▼</button>
+    <button data-key="KeyD" class="right">▶</button>
+  </div>
+  <div class="actions">
+    <button data-key="ShiftLeft" class="wide">RUN</button>
+    <button data-key="KeyE">USE / E</button>
+    <button data-key="Space">BRAKE</button>
+  </div>
+</div>
 
 <script type="importmap">
 {
@@ -60,4 +120,3 @@
 
 </body>
 </html>
- 
