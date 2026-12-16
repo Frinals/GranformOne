@@ -1,95 +1,137 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>VICE GRID 3D</title>
+<title>VICE GRID 2.0 — 3D Neon City</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { width: 100%; height: 100%; overflow: hidden; background: #000;
-    font-family: Arial, Helvetica, sans-serif; user-select: none; touch-action: none; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #05050a;
+    font-family: 'Segoe UI', Arial, sans-serif; user-select: none; touch-action: none; }
   #game { display: block; width: 100%; height: 100%; }
 
+  /* Стартовый экран */
   #startOverlay {
     position: fixed; inset: 0; z-index: 50;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 22px; cursor: pointer;
-    background: radial-gradient(circle at 50% 40%, #2a004a 0%, #0a0015 60%, #000 100%);
+    gap: 18px; cursor: pointer; text-align: center; padding: 20px;
+    background: radial-gradient(circle at 50% 40%, #2b0052 0%, #0b0018 65%, #000 100%);
   }
   #startOverlay h1 {
-    font-size: clamp(2rem, 7vw, 4rem); letter-spacing: 10px;
-    color: #ff2bd6; text-shadow: 0 0 24px #ff2bd6, 0 0 60px #ff2bd6;
+    font-size: clamp(2rem, 8vw, 4.2rem); letter-spacing: 8px; font-weight: 900;
+    color: #ff2bd6; text-shadow: 0 0 20px #ff2bd6, 0 0 55px #ff2bd6;
   }
-  #startOverlay p { color: #fff; letter-spacing: 5px; opacity: 0.7; font-size: 0.9rem; }
+  #startOverlay h2 {
+    font-size: clamp(0.8rem, 2.5vw, 1.1rem); letter-spacing: 4px; color: #44eaff;
+    text-shadow: 0 0 12px #44eaff; font-weight: 600;
+  }
+  #startOverlay p { color: #ccc; font-size: 0.85rem; line-height: 1.7; max-width: 420px; opacity: 0.85; }
   #newGameBtn {
-    padding: 16px 44px; font-size: 1.1rem; letter-spacing: 5px;
-    background: transparent; border: 2px solid #ff2bd6; color: #ff2bd6;
-    cursor: pointer; transition: all 0.25s; border-radius: 2px;
+    margin-top: 8px; padding: 16px 46px; font-size: 1.05rem; font-weight: bold; letter-spacing: 4px;
+    background: linear-gradient(90deg, #ff2bd6, #7a2bff); border: none; color: #fff;
+    cursor: pointer; border-radius: 4px; box-shadow: 0 0 30px rgba(255,43,214,0.7);
+    transition: transform 0.15s, box-shadow 0.15s;
   }
-  #newGameBtn:hover { background: #ff2bd6; color: #000; box-shadow: 0 0 40px #ff2bd6; }
+  #newGameBtn:active { transform: scale(0.96); }
+  #newGameBtn:hover { box-shadow: 0 0 45px rgba(255,43,214,1); }
 
+  /* Верхний левый HUD */
+  #hudTop {
+    position: fixed; top: 12px; left: 12px; z-index: 20;
+    color: #fff; font-size: 14px; line-height: 1.5; pointer-events: none;
+    text-shadow: 0 0 8px #000, 0 0 3px #000;
+  }
+  .hud-money { color: #44ff88; font-weight: bold; font-size: 18px; letter-spacing: 1px; }
+  .hud-stars { color: #ffdd33; font-size: 18px; letter-spacing: 3px; text-shadow: 0 0 10px #ffaa00; }
+  .hud-bars { margin-top: 4px; }
+  .bar-bg {
+    width: 130px; height: 8px; background: rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.3); border-radius: 4px; overflow: hidden; margin-bottom: 4px;
+  }
+  .bar-fill { height: 100%; transition: width 0.2s; }
+  #hpBar { background: linear-gradient(90deg, #ff2244, #ff6688); width: 100%; }
+  #arBar { background: linear-gradient(90deg, #2288ff, #44eeff); width: 100%; }
+
+  /* Нижний левый инфо-блок */
   #hud {
     position: fixed; bottom: 14px; left: 14px; z-index: 20;
-    color: #fff; font-size: 12px; letter-spacing: 1px; line-height: 1.5;
-    text-shadow: 0 0 8px #000, 0 0 3px #000;
-    pointer-events: none;
-  }
-  #prompt {
-    position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
-    z-index: 30; color: #ffee44; font-size: 15px; letter-spacing: 1px;
-    text-shadow: 0 0 10px #000; padding: 7px 16px;
-    border: 1px solid #ffee44; border-radius: 4px;
-    background: rgba(0,0,0,0.6); display: none; pointer-events: none;
-  }
-  #minimap {
-    position: fixed; top: 12px; right: 12px; z-index: 20;
-    width: 110px; height: 110px; border: 2px solid rgba(255,43,214,0.7);
-    border-radius: 50%; background: rgba(0,0,0,0.55); pointer-events: none;
+    color: #fff; font-size: 12px; letter-spacing: 0.8px; line-height: 1.5;
+    text-shadow: 0 0 8px #000; pointer-events: none; max-width: 48vw;
   }
 
-  /* --- Touch controls --- */
-  #touchControls {
-    position: fixed; inset: 0; z-index: 25;
-    pointer-events: none; display: none;
+  /* Подсказка сверху */
+  #prompt {
+    position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+    z-index: 30; color: #ffee44; font-size: 14px; font-weight: bold; letter-spacing: 1px;
+    text-shadow: 0 0 10px #000; padding: 7px 16px;
+    border: 1px solid #ffee44; border-radius: 6px;
+    background: rgba(0,0,0,0.65); display: none; pointer-events: none; text-align: center;
   }
+
+  /* Миникарта */
+  #minimap {
+    position: fixed; top: 12px; right: 12px; z-index: 20;
+    width: 112px; height: 112px; border: 2px solid rgba(255,43,214,0.8);
+    border-radius: 50%; background: rgba(5,5,15,0.65); pointer-events: none;
+    box-shadow: 0 0 18px rgba(255,43,214,0.5);
+  }
+
+  /* Экранные кнопки (тач) */
+  #touchControls { position: fixed; inset: 0; z-index: 25; pointer-events: none; display: none; }
   .pad {
-    position: absolute; bottom: 20px; left: 16px;
-    display: grid; grid-template-columns: repeat(3, 54px); grid-template-rows: repeat(3, 54px);
+    position: absolute; bottom: 18px; left: 14px;
+    display: grid; grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(3, 52px);
     gap: 4px; pointer-events: auto;
   }
+  .actions {
+    position: absolute; bottom: 18px; right: 14px;
+    display: grid; grid-template-columns: repeat(2, 60px); gap: 8px;
+    pointer-events: auto;
+  }
   .pad button, .actions button {
-    background: rgba(20, 20, 35, 0.65); color: #fff; border: 1px solid rgba(255,43,214,0.65);
-    border-radius: 10px; font-size: 18px; font-weight: bold;
+    background: rgba(18, 18, 35, 0.72); color: #fff; border: 1.5px solid rgba(255,43,214,0.7);
+    border-radius: 10px; font-size: 16px; font-weight: bold;
     display: flex; align-items: center; justify-content: center;
-    touch-action: none; cursor: pointer;
+    touch-action: none; cursor: pointer; box-shadow: 0 0 10px rgba(0,0,0,0.5);
   }
   .pad button:active, .actions button:active {
-    background: rgba(255,43,214,0.75); color: #000;
+    background: rgba(255,43,214,0.85); color: #000;
   }
   .pad .up    { grid-column: 2; grid-row: 1; }
   .pad .left  { grid-column: 1; grid-row: 2; }
   .pad .down  { grid-column: 2; grid-row: 3; }
   .pad .right { grid-column: 3; grid-row: 2; }
 
-  .actions {
-    position: absolute; bottom: 20px; right: 16px;
-    display: grid; grid-template-columns: repeat(2, 62px); gap: 8px;
-    pointer-events: auto;
-  }
-  .actions button { height: 54px; font-size: 12px; letter-spacing: 1px; }
+  .actions button { height: 52px; font-size: 11px; letter-spacing: 0.5px; }
+  .actions .shoot { border-color: #ff4433; background: rgba(80, 10, 10, 0.78); }
+  .actions .shoot:active { background: #ff4433; }
   .actions .wide { grid-column: span 2; }
+
   .hidden { display: none !important; }
 </style>
 </head>
 <body>
 
 <canvas id="game"></canvas>
-<canvas id="minimap" width="220" height="220"></canvas>
+<canvas id="minimap" width="224" height="224"></canvas>
 
 <div id="startOverlay">
   <h1>VICE GRID</h1>
-  <p>3D CITY — ON FOOT &amp; DRIVING</p>
-  <button id="newGameBtn">NEW GAME</button>
+  <h2>NEON CITY 3D</h2>
+  <p>
+    WASD / стрелки — движение и руль • Shift — бег • E — сесть/выйти из машины<br>
+    F — стрелять • H / Space — нитро и ручник • Собирай неоновые миссии за $500
+  </p>
+  <button id="newGameBtn">НАЧАТЬ ИГРУ</button>
+</div>
+
+<div id="hudTop" class="hidden">
+  <div class="hud-money">$<span id="moneyVal">0</span></div>
+  <div class="hud-stars" id="starsVal">☆☆☆☆☆</div>
+  <div class="hud-bars">
+    <div class="bar-bg"><div id="hpBar" class="bar-fill"></div></div>
+    <div class="bar-bg"><div id="arBar" class="bar-fill"></div></div>
+  </div>
 </div>
 
 <div id="prompt"></div>
@@ -103,9 +145,11 @@
     <button data-key="KeyD" class="right">▶</button>
   </div>
   <div class="actions">
-    <button data-key="ShiftLeft" class="wide">RUN</button>
-    <button data-key="KeyE">USE / E</button>
-    <button data-key="Space">BRAKE</button>
+    <button data-key="KeyF" class="shoot wide">СТРЕЛЬБА (F)</button>
+    <button data-key="KeyE">ТРАНСПОРТ</button>
+    <button data-key="Space">РУЧНИК</button>
+    <button data-key="ShiftLeft">БЕГ</button>
+    <button data-key="KeyH">НИТРО</button>
   </div>
 </div>
 
