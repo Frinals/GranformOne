@@ -14,3 +14,8 @@ export default defineConfig({
     exclude: ['lucide-react'],
   },
 });
+export default defineConfig({
+  plugins: [react()],
+  base: '/GranformOne/',   // ← добавьте эту строку
+  resolve: { ... },
+});
